@@ -460,6 +460,41 @@
   "updated_at": "2026-11-20T22:42:18.707138+00:00"
  },
  {
+  "catalog_id": "7ad01c3a-c7a2-4128-8520-68bc1e89940f",
+  "summary_ar": "سلسلة محولات دايا الهجينة أحادية الطور بقدرات 7.6 و8 و10 و12 كيلوواط، مزودة بشاشة LCD ملونة تعمل باللمس وحماية IP65. تدعم بطاريات الرصاص الحمضية أو الليثيوم أيون، وست فترات لشحن البطارية وتفريغها، والربط بالتيار المتردد لتحديث الأنظمة الشمسية القائمة، والتوصيل المتوازي حتى 16 وحدة للعمل مع الشبكة أو خارجها، وتخزين الطاقة من مولدات الديزل.",
+  "summary_en": "Deye single-phase hybrid inverter series with 7.6, 8, 10 and 12 kW models, a color touchscreen LCD and IP65 protection. Supports lead-acid or lithium-ion batteries, six battery charging/discharging time periods, AC coupling for existing solar systems, up to 16 units in parallel for on-grid or off-grid operation, and energy storage from diesel generators.",
+  "specs": {
+   "specs": [
+    {
+     "model": "SUN-7.6K-SG02LP1-EU-AM2-P",
+     "key_specs": "Rated AC power: 7.6 kW; AC: 220/230 V; battery: 40–60 V, max charge/discharge 190 A; MPPT: 2 (2+2 strings), 150–425 V; max PV input voltage: 500 V; max PV input power: 12.16 kW; max PV access power: 15.2 kW; efficiency: max 97.6%, Euro 96.5%, MPPT >99%; dimensions (W×H×D): 420×670×233 mm, excluding connectors/brackets; weight: 35.6 kg; IP65; warranty: 5 years / up to 10 years, depending on installation country."
+    },
+    {
+     "model": "SUN-8K-SG02LP1-EU-AM2-P",
+     "key_specs": "Rated AC power: 8 kW; AC: 220/230 V; battery: 40–60 V, max charge/discharge 190 A; MPPT: 2 (2+2 strings), 150–425 V; max PV input voltage: 500 V; max PV input power: 12.8 kW; max PV access power: 16 kW; efficiency: max 97.6%, Euro 96.5%, MPPT >99%; dimensions (W×H×D): 420×670×233 mm, excluding connectors/brackets; weight: 35.6 kg; IP65; warranty: 5 years / up to 10 years, depending on installation country."
+    },
+    {
+     "model": "SUN-10K-SG02LP1-EU-AM3-P",
+     "key_specs": "Rated AC power: 10 kW; AC: 220/230 V; battery: 40–60 V, max charge/discharge 220 A; MPPT: 3 (2+2+2 strings), 150–425 V; max PV input voltage: 500 V; max PV input power: 16 kW; max PV access power: 20 kW; efficiency: max 97.6%, Euro 96.5%, MPPT >99%; dimensions (W×H×D): 420×670×233 mm, excluding connectors/brackets; weight: 35.6 kg; IP65; warranty: 5 years / up to 10 years, depending on installation country."
+    },
+    {
+     "model": "SUN-12K-SG02LP1-EU-AM3-P",
+     "key_specs": "Rated AC power: 12 kW; AC: 220/230 V; battery: 40–60 V, max charge/discharge 250 A; MPPT: 3 (2+2+2 strings), 150–425 V; max PV input voltage: 500 V; max PV input power: 19.2 kW; max PV access power: 24 kW; efficiency: max 97.6%, Euro 96.5%, MPPT >99%; dimensions (W×H×D): 420×670×233 mm, excluding connectors/brackets; weight: 35.6 kg; IP65; warranty: 5 years / up to 10 years, depending on installation country."
+    }
+   ],
+   "models": [
+    "SUN-7.6K-SG02LP1-EU-AM2-P",
+    "SUN-8K-SG02LP1-EU-AM2-P",
+    "SUN-10K-SG02LP1-EU-AM3-P",
+    "SUN-12K-SG02LP1-EU-AM3-P"
+   ],
+   "summary_ar": "سلسلة محولات دايا الهجينة أحادية الطور بقدرات 7.6 و8 و10 و12 كيلوواط، مزودة بشاشة LCD ملونة تعمل باللمس وحماية IP65. تدعم بطاريات الرصاص الحمضية أو الليثيوم أيون، وست فترات لشحن البطارية وتفريغها، والربط بالتيار المتردد لتحديث الأنظمة الشمسية القائمة، والتوصيل المتوازي حتى 16 وحدة للعمل مع الشبكة أو خارجها، وتخزين الطاقة من مولدات الديزل.",
+   "summary_en": "Deye single-phase hybrid inverter series with 7.6, 8, 10 and 12 kW models, a color touchscreen LCD and IP65 protection. Supports lead-acid or lithium-ion batteries, six battery charging/discharging time periods, AC coupling for existing solar systems, up to 16 units in parallel for on-grid or off-grid operation, and energy storage from diesel generators.",
+   "product_type": "Single-phase hybrid solar inverter"
+  },
+  "updated_at": "2026-11-27T07:11:07.823+00:00"
+ },
+ {
   "catalog_id": "9a1d0519-51d7-4f6f-9f07-14ed916007f8",
   "summary_ar": "إنفرتر شمسي هجين أحادي الطور من ليوباور بقدرة 6.2 كيلوواط لأنظمة البطاريات بجهد 48 فولت DC، مع دعم نظام إدارة بطاريات الليثيوم BMS. يدير الطاقة بين الألواح الشمسية والشبكة والبطاريات، ويدعم التشغيل دون بطارية والتوصيل المتوازي حتى 9 وحدات.",
   "summary_en": "Lipower single-phase hybrid solar inverter rated at 6.2 kW for 48 VDC battery systems, with lithium-battery BMS support. It manages solar, mains and battery power, supports operation without a battery, and allows parallel connection of up to 9 units.",
@@ -770,6 +805,46 @@
   "updated_at": "2026-11-20T22:43:30.915128+00:00"
  },
  {
+  "catalog_id": "9b16140d-355c-46be-b648-761d89affa5c",
+  "summary_ar": "سلسلة محولات دايا الهجينة SUN-SG05LP3-EU-SM2 بخرج ثلاثي الأطوار وقدرات من 14 إلى 20 كيلوواط، تدعم بطاريات الرصاص الحمضية أو الليثيوم أيون بجهد 48 فولت. تتيح توصيل حتى 10 وحدات بالتوازي للعمل مع الشبكة أو خارجها، والربط بالتيار المتردد، وتخزين الطاقة من مولد ديزل، وست فترات لشحن البطارية وتفريغها، مع دعم خرج غير متوازن بنسبة 100% وبحد أقصى 50% من القدرة المقننة لكل طور.",
+  "summary_en": "Deye SUN-SG05LP3-EU-SM2 hybrid inverter series offers 14–20 kW three-phase output and supports 48 V lead-acid or lithium-ion batteries. Features include up to 10 units in parallel for on-grid/off-grid operation, AC coupling, diesel-generator energy storage, six battery charging/discharging time periods, and 100% unbalanced output with up to 50% of rated power per phase.",
+  "specs": {
+   "specs": [
+    {
+     "model": "SUN-14K-SG05LP3-EU-SM2",
+     "key_specs": "14 kW; battery 48 V (40–60 V), max charge/discharge 260 A; AC 220/380 or 230/400 V; 2 MPPT, 2+2 strings, MPPT 160–650 V; max PV input 22.4 kW, PV access 28 kW, max PV voltage 800 V; efficiency max/Euro/MPPT 97.6%/97.0%/>99%; 456×750×268.5 mm (excluding connectors/brackets); 51.9 kg; IP65; warranty 5 years/up to 10 years, depending on installation country."
+    },
+    {
+     "model": "SUN-15K-SG05LP3-EU-SM2",
+     "key_specs": "15 kW; battery 48 V (40–60 V), max charge/discharge 280 A; AC 220/380 or 230/400 V; 2 MPPT, 2+2 strings, MPPT 160–650 V; max PV input 24 kW, PV access 30 kW, max PV voltage 800 V; efficiency max/Euro/MPPT 97.6%/97.0%/>99%; 456×750×268.5 mm (excluding connectors/brackets); 51.9 kg; IP65; warranty 5 years/up to 10 years, depending on installation country."
+    },
+    {
+     "model": "SUN-16K-SG05LP3-EU-SM2",
+     "key_specs": "16 kW; battery 48 V (40–60 V), max charge/discharge 300 A; AC 220/380 or 230/400 V; 2 MPPT, 2+2 strings, MPPT 160–650 V; max PV input 25.6 kW, PV access 32 kW, max PV voltage 800 V; efficiency max/Euro/MPPT 97.6%/97.0%/>99%; 456×750×268.5 mm (excluding connectors/brackets); 51.9 kg; IP65; warranty 5 years/up to 10 years, depending on installation country."
+    },
+    {
+     "model": "SUN-18K-SG05LP3-EU-SM2",
+     "key_specs": "18 kW; battery 48 V (40–60 V), max charge/discharge 330 A; AC 220/380 or 230/400 V; 2 MPPT, 2+2 strings, MPPT 160–650 V; max PV input 28.8 kW, PV access 36 kW, max PV voltage 800 V; efficiency max/Euro/MPPT 97.6%/97.0%/>99%; 456×750×268.5 mm (excluding connectors/brackets); 51.9 kg; IP65; warranty 5 years/up to 10 years, depending on installation country."
+    },
+    {
+     "model": "SUN-20K-SG05LP3-EU-SM2",
+     "key_specs": "20 kW; battery 48 V (40–60 V), max charge/discharge 350 A; AC 220/380 or 230/400 V; 2 MPPT, 2+2 strings, MPPT 160–650 V; max PV input 32 kW, PV access 40 kW, max PV voltage 800 V; efficiency max/Euro/MPPT 97.6%/97.0%/>99%; 456×750×268.5 mm (excluding connectors/brackets); 51.9 kg; IP65; warranty 5 years/up to 10 years, depending on installation country."
+    }
+   ],
+   "models": [
+    "SUN-14K-SG05LP3-EU-SM2",
+    "SUN-15K-SG05LP3-EU-SM2",
+    "SUN-16K-SG05LP3-EU-SM2",
+    "SUN-18K-SG05LP3-EU-SM2",
+    "SUN-20K-SG05LP3-EU-SM2"
+   ],
+   "summary_ar": "سلسلة محولات دايا الهجينة SUN-SG05LP3-EU-SM2 بخرج ثلاثي الأطوار وقدرات من 14 إلى 20 كيلوواط، تدعم بطاريات الرصاص الحمضية أو الليثيوم أيون بجهد 48 فولت. تتيح توصيل حتى 10 وحدات بالتوازي للعمل مع الشبكة أو خارجها، والربط بالتيار المتردد، وتخزين الطاقة من مولد ديزل، وست فترات لشحن البطارية وتفريغها، مع دعم خرج غير متوازن بنسبة 100% وبحد أقصى 50% من القدرة المقننة لكل طور.",
+   "summary_en": "Deye SUN-SG05LP3-EU-SM2 hybrid inverter series offers 14–20 kW three-phase output and supports 48 V lead-acid or lithium-ion batteries. Features include up to 10 units in parallel for on-grid/off-grid operation, AC coupling, diesel-generator energy storage, six battery charging/discharging time periods, and 100% unbalanced output with up to 50% of rated power per phase.",
+   "product_type": "Three-phase low-voltage hybrid solar inverter"
+  },
+  "updated_at": "2026-11-27T07:11:39.886+00:00"
+ },
+ {
   "catalog_id": "a6f2a2f1-0870-4c01-b52a-3db11d22251b",
   "summary_ar": "ألواح سنتك الشمسية ثنائية الأوجه بتقنية نصف الخلية N-Type TOPCon، بقدرة 580–600 واط وكفاءة تصل إلى 23.2%، لتوليد الطاقة الشمسية. يمكن أن تحقق الإضاءة الخلفية زيادة في القدرة تصل إلى 25%، مع ضمان للمنتج لمدة 15 عاماً وضمان خطي للقدرة لمدة 30 عاماً.",
   "summary_en": "Suntech bifacial half-cell N-Type TOPCon solar modules rated 580–600 W, with efficiency up to 23.2%, for solar power generation. Rear-side illumination can provide up to 25% additional power gain; the modules carry a 15-year product warranty and a 30-year linear power warranty.",
@@ -928,81 +1003,6 @@
    "product_type": "Lithium battery"
   },
   "updated_at": "2026-11-20T22:44:03.258445+00:00"
- },
- {
-  "catalog_id": "7ad01c3a-c7a2-4128-8520-68bc1e89940f",
-  "summary_ar": "سلسلة محولات دايا الهجينة أحادية الطور بقدرات 7.6 و8 و10 و12 كيلوواط، مزودة بشاشة LCD ملونة تعمل باللمس وحماية IP65. تدعم بطاريات الرصاص الحمضية أو الليثيوم أيون، وست فترات لشحن البطارية وتفريغها، والربط بالتيار المتردد لتحديث الأنظمة الشمسية القائمة، والتوصيل المتوازي حتى 16 وحدة للعمل مع الشبكة أو خارجها، وتخزين الطاقة من مولدات الديزل.",
-  "summary_en": "Deye single-phase hybrid inverter series with 7.6, 8, 10 and 12 kW models, a color touchscreen LCD and IP65 protection. Supports lead-acid or lithium-ion batteries, six battery charging/discharging time periods, AC coupling for existing solar systems, up to 16 units in parallel for on-grid or off-grid operation, and energy storage from diesel generators.",
-  "specs": {
-   "specs": [
-    {
-     "model": "SUN-7.6K-SG02LP1-EU-AM2-P",
-     "key_specs": "Rated AC power: 7.6 kW; AC: 220/230 V; battery: 40–60 V, max charge/discharge 190 A; MPPT: 2 (2+2 strings), 150–425 V; max PV input voltage: 500 V; max PV input power: 12.16 kW; max PV access power: 15.2 kW; efficiency: max 97.6%, Euro 96.5%, MPPT >99%; dimensions (W×H×D): 420×670×233 mm, excluding connectors/brackets; weight: 35.6 kg; IP65; warranty: 5 years / up to 10 years, depending on installation country."
-    },
-    {
-     "model": "SUN-8K-SG02LP1-EU-AM2-P",
-     "key_specs": "Rated AC power: 8 kW; AC: 220/230 V; battery: 40–60 V, max charge/discharge 190 A; MPPT: 2 (2+2 strings), 150–425 V; max PV input voltage: 500 V; max PV input power: 12.8 kW; max PV access power: 16 kW; efficiency: max 97.6%, Euro 96.5%, MPPT >99%; dimensions (W×H×D): 420×670×233 mm, excluding connectors/brackets; weight: 35.6 kg; IP65; warranty: 5 years / up to 10 years, depending on installation country."
-    },
-    {
-     "model": "SUN-10K-SG02LP1-EU-AM3-P",
-     "key_specs": "Rated AC power: 10 kW; AC: 220/230 V; battery: 40–60 V, max charge/discharge 220 A; MPPT: 3 (2+2+2 strings), 150–425 V; max PV input voltage: 500 V; max PV input power: 16 kW; max PV access power: 20 kW; efficiency: max 97.6%, Euro 96.5%, MPPT >99%; dimensions (W×H×D): 420×670×233 mm, excluding connectors/brackets; weight: 35.6 kg; IP65; warranty: 5 years / up to 10 years, depending on installation country."
-    },
-    {
-     "model": "SUN-12K-SG02LP1-EU-AM3-P",
-     "key_specs": "Rated AC power: 12 kW; AC: 220/230 V; battery: 40–60 V, max charge/discharge 250 A; MPPT: 3 (2+2+2 strings), 150–425 V; max PV input voltage: 500 V; max PV input power: 19.2 kW; max PV access power: 24 kW; efficiency: max 97.6%, Euro 96.5%, MPPT >99%; dimensions (W×H×D): 420×670×233 mm, excluding connectors/brackets; weight: 35.6 kg; IP65; warranty: 5 years / up to 10 years, depending on installation country."
-    }
-   ],
-   "models": [
-    "SUN-7.6K-SG02LP1-EU-AM2-P",
-    "SUN-8K-SG02LP1-EU-AM2-P",
-    "SUN-10K-SG02LP1-EU-AM3-P",
-    "SUN-12K-SG02LP1-EU-AM3-P"
-   ],
-   "summary_ar": "سلسلة محولات دايا الهجينة أحادية الطور بقدرات 7.6 و8 و10 و12 كيلوواط، مزودة بشاشة LCD ملونة تعمل باللمس وحماية IP65. تدعم بطاريات الرصاص الحمضية أو الليثيوم أيون، وست فترات لشحن البطارية وتفريغها، والربط بالتيار المتردد لتحديث الأنظمة الشمسية القائمة، والتوصيل المتوازي حتى 16 وحدة للعمل مع الشبكة أو خارجها، وتخزين الطاقة من مولدات الديزل.",
-   "summary_en": "Deye single-phase hybrid inverter series with 7.6, 8, 10 and 12 kW models, a color touchscreen LCD and IP65 protection. Supports lead-acid or lithium-ion batteries, six battery charging/discharging time periods, AC coupling for existing solar systems, up to 16 units in parallel for on-grid or off-grid operation, and energy storage from diesel generators.",
-   "product_type": "Single-phase hybrid solar inverter"
-  },
-  "updated_at": "2026-11-27T07:11:07.823+00:00"
- },
- {
-  "catalog_id": "9b16140d-355c-46be-b648-761d89affa5c",
-  "summary_ar": "سلسلة محولات دايا الهجينة SUN-SG05LP3-EU-SM2 بخرج ثلاثي الأطوار وقدرات من 14 إلى 20 كيلوواط، تدعم بطاريات الرصاص الحمضية أو الليثيوم أيون بجهد 48 فولت. تتيح توصيل حتى 10 وحدات بالتوازي للعمل مع الشبكة أو خارجها، والربط بالتيار المتردد، وتخزين الطاقة من مولد ديزل، وست فترات لشحن البطارية وتفريغها، مع دعم خرج غير متوازن بنسبة 100% وبحد أقصى 50% من القدرة المقننة لكل طور.",
-  "summary_en": "Deye SUN-SG05LP3-EU-SM2 hybrid inverter series offers 14–20 kW three-phase output and supports 48 V lead-acid or lithium-ion batteries. Features include up to 10 units in parallel for on-grid/off-grid operation, AC coupling, diesel-generator energy storage, six battery charging/discharging time periods, and 100% unbalanced output with up to 50% of rated power per phase.",
-  "specs": {
-   "specs": [
-    {
-     "model": "SUN-14K-SG05LP3-EU-SM2",
-     "key_specs": "14 kW; battery 48 V (40–60 V), max charge/discharge 260 A; AC 220/380 or 230/400 V; 2 MPPT, 2+2 strings, MPPT 160–650 V; max PV input 22.4 kW, PV access 28 kW, max PV voltage 800 V; efficiency max/Euro/MPPT 97.6%/97.0%/>99%; 456×750×268.5 mm (excluding connectors/brackets); 51.9 kg; IP65; warranty 5 years/up to 10 years, depending on installation country."
-    },
-    {
-     "model": "SUN-15K-SG05LP3-EU-SM2",
-     "key_specs": "15 kW; battery 48 V (40–60 V), max charge/discharge 280 A; AC 220/380 or 230/400 V; 2 MPPT, 2+2 strings, MPPT 160–650 V; max PV input 24 kW, PV access 30 kW, max PV voltage 800 V; efficiency max/Euro/MPPT 97.6%/97.0%/>99%; 456×750×268.5 mm (excluding connectors/brackets); 51.9 kg; IP65; warranty 5 years/up to 10 years, depending on installation country."
-    },
-    {
-     "model": "SUN-16K-SG05LP3-EU-SM2",
-     "key_specs": "16 kW; battery 48 V (40–60 V), max charge/discharge 300 A; AC 220/380 or 230/400 V; 2 MPPT, 2+2 strings, MPPT 160–650 V; max PV input 25.6 kW, PV access 32 kW, max PV voltage 800 V; efficiency max/Euro/MPPT 97.6%/97.0%/>99%; 456×750×268.5 mm (excluding connectors/brackets); 51.9 kg; IP65; warranty 5 years/up to 10 years, depending on installation country."
-    },
-    {
-     "model": "SUN-18K-SG05LP3-EU-SM2",
-     "key_specs": "18 kW; battery 48 V (40–60 V), max charge/discharge 330 A; AC 220/380 or 230/400 V; 2 MPPT, 2+2 strings, MPPT 160–650 V; max PV input 28.8 kW, PV access 36 kW, max PV voltage 800 V; efficiency max/Euro/MPPT 97.6%/97.0%/>99%; 456×750×268.5 mm (excluding connectors/brackets); 51.9 kg; IP65; warranty 5 years/up to 10 years, depending on installation country."
-    },
-    {
-     "model": "SUN-20K-SG05LP3-EU-SM2",
-     "key_specs": "20 kW; battery 48 V (40–60 V), max charge/discharge 350 A; AC 220/380 or 230/400 V; 2 MPPT, 2+2 strings, MPPT 160–650 V; max PV input 32 kW, PV access 40 kW, max PV voltage 800 V; efficiency max/Euro/MPPT 97.6%/97.0%/>99%; 456×750×268.5 mm (excluding connectors/brackets); 51.9 kg; IP65; warranty 5 years/up to 10 years, depending on installation country."
-    }
-   ],
-   "models": [
-    "SUN-14K-SG05LP3-EU-SM2",
-    "SUN-15K-SG05LP3-EU-SM2",
-    "SUN-16K-SG05LP3-EU-SM2",
-    "SUN-18K-SG05LP3-EU-SM2",
-    "SUN-20K-SG05LP3-EU-SM2"
-   ],
-   "summary_ar": "سلسلة محولات دايا الهجينة SUN-SG05LP3-EU-SM2 بخرج ثلاثي الأطوار وقدرات من 14 إلى 20 كيلوواط، تدعم بطاريات الرصاص الحمضية أو الليثيوم أيون بجهد 48 فولت. تتيح توصيل حتى 10 وحدات بالتوازي للعمل مع الشبكة أو خارجها، والربط بالتيار المتردد، وتخزين الطاقة من مولد ديزل، وست فترات لشحن البطارية وتفريغها، مع دعم خرج غير متوازن بنسبة 100% وبحد أقصى 50% من القدرة المقننة لكل طور.",
-   "summary_en": "Deye SUN-SG05LP3-EU-SM2 hybrid inverter series offers 14–20 kW three-phase output and supports 48 V lead-acid or lithium-ion batteries. Features include up to 10 units in parallel for on-grid/off-grid operation, AC coupling, diesel-generator energy storage, six battery charging/discharging time periods, and 100% unbalanced output with up to 50% of rated power per phase.",
-   "product_type": "Three-phase low-voltage hybrid solar inverter"
-  },
-  "updated_at": "2026-11-27T07:11:39.886+00:00"
  },
  {
   "catalog_id": "5a154633-9459-4f68-8ecf-52eee9f3bb2a",

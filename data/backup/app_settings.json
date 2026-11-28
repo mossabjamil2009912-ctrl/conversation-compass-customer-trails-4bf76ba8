@@ -1,5 +1,11 @@
 [
  {
+  "key": "__t",
+  "value": 0,
+  "updated_at": "2026-11-28T15:30:30.840557+00:00",
+  "text_value": null
+ },
+ {
   "key": "frontend_url",
   "value": 0,
   "updated_at": "2026-11-22T00:32:48.633+00:00",
@@ -12,15 +18,15 @@
   "text_value": "{\"path\": \"header-image/1795318766194.jpg\", \"v\": \"1795318766194\", \"mime\": \"image/jpeg\"}"
  },
  {
-  "key": "kwh_price",
-  "value": 290,
-  "updated_at": "2026-11-25T18:58:26.395+00:00",
-  "text_value": null
- },
- {
   "key": "formulas",
   "value": 0,
-  "updated_at": "2026-11-28T01:30:16.465+00:00",
-  "text_value": "{\"days\":30,\"sun\":5.5,\"dod\":0.85,\"night\":{\"30\":30,\"50\":50,\"70\":70},\"resRanges\":[[1.2],[2.5],[2.5],[3],[3],[5,7.5],[13],[21],[31.7],[35.6],[55.4],[63.4],[71.3],[83.2],[106.9]],\"dcMaxLines\":10,\"dcStep\":2,\"acSingleV\":220,\"acThreeDiv\":658,\"acSafety\":1.25,\"cableM\":1,\"dcCablePerString\":80,\"acCablePerInv\":4,\"acTable1P\":[[8,10],[16,25]],\"acTable3P\":[[20,10],[30,16],[50,35],[80,70],[125,120]],\"mc4PerString\":1,\"panelVoc\":48.5,\"coldFactor\":1,\"vmaxSingle\":425,\"vmaxThree\":650,\"vmaxHV\":850,\"hvPerString\":17,\"hvMinBat\":4,\"hvBatPerBcu\":15,\"ebcOver\":7,\"panelW\":720,\"pvSafety\":0.9,\"pvMax\":{\"INV_DEYE_8K_1P\":12.8,\"INV_DEYE_12K_1P\":19.2,\"INV_DEYE_12K_3P\":15.6,\"INV_DEYE_16K_1P\":25.6,\"INV_DEYE_16K_3P\":25.6,\"INV_DEYE_20K_3P\":32,\"INV_DEYE_30K_3P_HV\":48,\"INV_DEYE_50K_3P_HV\":80,\"INV_DEYE_80K_3P_HV\":128,\"INV_DEYE_125K_3P_HV\":200,\"INV_SOLIS_30K_3P_HV\":60,\"INV_SOLIS_50K_3P_HV\":96,\"INV_SOLIS_80K_3P_HV\":160,\"INV_SOLIS_125K_3P_HV\":250},\"lvMaxKw\":20,\"maxInverters\":5,\"batKwh\":16,\"batTol\":0,\"cabKwh\":112.5,\"m1Kwh\":4.74,\"m5Kwh\":15.68,\"m1MaxKwh\":109.02000000000001,\"cabTol\":5,\"m1MinBat\":12,\"m1RackSmall\":13,\"m1MaxBat\":23,\"m5MinBat\":7,\"m5RackSmall\":11,\"m5RackMedium\":16,\"m5MaxBat\":20,\"m1dKwh\":18.0864,\"m1dMinBat\":6,\"m1dMaxBat\":15,\"reefKwh\":7.5,\"reefMinBat\":2,\"reefMaxBat\":10,\"mode\":\"eq\",\"presetItems\":{},\"comRanges\":{}}"
+  "updated_at": "2026-11-28T16:00:38.099+00:00",
+  "text_value": "{\"days\":26,\"sun\":5.5,\"dod\":0.85,\"night\":{\"30\":30,\"50\":50,\"70\":70},\"resRanges\":[[1.2],[2.5],[2.5],[3],[3],[5,7.5],[13],[21],[31.7],[35.6],[55.4],[63.4],[71.3],[83.2],[106.9]],\"dcMaxLines\":10,\"dcStep\":2,\"acSingleV\":220,\"acThreeDiv\":658,\"acSafety\":1.25,\"cableM\":1,\"dcCablePerString\":40,\"acCablePerInv\":4,\"acTable1P\":[[8,10],[16,25]],\"acTable3P\":[[20,10],[30,16],[50,35],[80,70],[125,120]],\"mc4PerString\":1,\"panelVoc\":48.5,\"coldFactor\":1,\"vmaxSingle\":425,\"vmaxThree\":650,\"vmaxHV\":850,\"panelVmp\":40.45,\"panelImp\":17.81,\"panelIsc\":18.83,\"vmpHotFactor\":0.85,\"vmpColdFactor\":1.1,\"pvLimits\":{\"INV_DEYE_8K_1P\":{\"vdc\":500,\"min\":150,\"max\":425,\"amps\":[32,32],\"isc\":[60,60],\"inputs\":[2,2]},\"INV_DEYE_12K_1P\":{\"vdc\":500,\"min\":150,\"max\":425,\"amps\":[36,36,36],\"isc\":[60,60,60],\"inputs\":[2,2,2]},\"INV_DEYE_16K_1P\":{\"vdc\":500,\"min\":150,\"max\":425,\"amps\":[36,36,36],\"isc\":[60,60,60],\"inputs\":[2,2,2]},\"INV_DEYE_12K_3P\":{\"vdc\":800,\"min\":200,\"max\":650,\"amps\":[26,13],\"isc\":[34,17],\"inputs\":[2,1]},\"INV_DEYE_16K_3P\":{\"vdc\":800,\"min\":160,\"max\":650,\"amps\":[36,36],\"isc\":[54,54],\"inputs\":[2,2]},\"INV_DEYE_20K_3P\":{\"vdc\":800,\"min\":160,\"max\":650,\"amps\":[36,36],\"isc\":[54,54],\"inputs\":[2,2]},\"INV_DEYE_30K_3P_HV\":{\"vdc\":1000,\"min\":150,\"max\":850,\"amps\":[36,36,36],\"isc\":[55,55,55],\"inputs\":[2,2,2]},\"INV_DEYE_50K_3P_HV\":{\"vdc\":1000,\"min\":150,\"max\":850,\"amps\":[36,36,36,36],\"isc\":[55,55,55,55],\"inputs\":[2,2,2,2]},\"INV_DEYE_80K_3P_HV\":{\"vdc\":1000,\"min\":150,\"max\":850,\"amps\":[36,36,36,36,36,36],\"isc\":[54,54,54,54,54,54],\"inputs\":[2,2,2,2,2,2]},\"INV_DEYE_125K_3P_HV\":{\"vdc\":1000,\"min\":150,\"max\":850,\"amps\":[42,42,42,42,42,42,42,42,42,42],\"isc\":[63,63,63,63,63,63,63,63,63,63],\"inputs\":[2,2,2,2,2,2,2,2,2,2]},\"INV_SOLIS_30K_3P_HV\":{\"vdc\":1000,\"min\":150,\"max\":850,\"amps\":[40,40,40],\"isc\":[60,60,60],\"inputs\":[2,2,2]},\"INV_SOLIS_50K_3P_HV\":{\"vdc\":1000,\"min\":150,\"max\":850,\"amps\":[40,40,40,40],\"isc\":[60,60,60,60],\"inputs\":[2,2,2,2]},\"INV_SOLIS_80K_3P_HV\":{\"vdc\":1000,\"min\":150,\"max\":950,\"amps\":[40,40,40,40,40,40,40,40,40,40],\"isc\":[60,60,60,60,60,60,60,60,60,60],\"inputs\":[2,2,2,2,2,2,2,2,2,2]},\"INV_SOLIS_125K_3P_HV\":{\"vdc\":1000,\"min\":150,\"max\":950,\"amps\":[42,42,42,42,42,42,42,42,42,42],\"isc\":[60,60,60,60,60,60,60,60,60,60],\"inputs\":[2,2,2,2,2,2,2,2,2,2]},\"INV_LIPOWER_1_6K\":{\"vdc\":500,\"min\":30,\"max\":500,\"amps\":[14],\"isc\":[0],\"inputs\":[1]},\"INV_LIPOWER_6_2K\":{\"vdc\":500,\"min\":60,\"max\":500,\"amps\":[27],\"isc\":[0],\"inputs\":[1]}},\"hvMinBat\":4,\"hvBatPerBcu\":15,\"ebcOver\":7,\"panelW\":720,\"pvSafety\":0.9,\"pvMax\":{\"INV_DEYE_8K_1P\":12.8,\"INV_DEYE_12K_1P\":19.2,\"INV_DEYE_12K_3P\":15.6,\"INV_DEYE_16K_1P\":25.6,\"INV_DEYE_16K_3P\":25.6,\"INV_DEYE_20K_3P\":32,\"INV_DEYE_30K_3P_HV\":48,\"INV_DEYE_50K_3P_HV\":80,\"INV_DEYE_80K_3P_HV\":128,\"INV_DEYE_125K_3P_HV\":200,\"INV_SOLIS_30K_3P_HV\":60,\"INV_SOLIS_50K_3P_HV\":96,\"INV_SOLIS_80K_3P_HV\":160,\"INV_SOLIS_125K_3P_HV\":250},\"lvMaxKw\":20,\"maxInverters\":5,\"batKwh\":16,\"batTol\":0,\"cabKwh\":112.5,\"m1Kwh\":4.74,\"m5Kwh\":15.68,\"m1MaxKwh\":109.02000000000001,\"cabTol\":5,\"m1MinBat\":12,\"m1RackSmall\":13,\"m1MaxBat\":23,\"m5MinBat\":7,\"m5RackSmall\":11,\"m5RackMedium\":16,\"m5MaxBat\":20,\"m1dKwh\":18.0864,\"m1dMinBat\":6,\"m1dMaxBat\":15,\"reefKwh\":7.5,\"reefMinBat\":2,\"reefMaxBat\":10,\"mode\":\"eq\",\"presetItems\":{},\"comRanges\":{}}"
+ },
+ {
+  "key": "kwh_price",
+  "value": 290,
+  "updated_at": "2026-11-28T16:00:38.358+00:00",
+  "text_value": null
  }
 ]

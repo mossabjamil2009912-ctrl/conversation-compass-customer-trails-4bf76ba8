@@ -1095,6 +1095,22 @@
   "auto_rules": []
  },
  {
+  "key": "AC_CABLE_4x120",
+  "kind": "item",
+  "category": "ac_cables",
+  "category_title": "كابلات AC",
+  "name": "كابل تيار متردد AC نحاس 4×120 مم",
+  "unit": "متر",
+  "price": 0,
+  "label": null,
+  "pdf_url": null,
+  "specs": {},
+  "active": true,
+  "sort": 9,
+  "updated_at": "2026-11-25T17:15:12.676416+00:00",
+  "auto_rules": []
+ },
+ {
   "key": "BAT_HITHIUM_16K_HV",
   "kind": "item",
   "category": "batteries",
@@ -2619,22 +2635,6 @@
   "specs": {},
   "active": true,
   "sort": 8,
-  "updated_at": "2026-11-25T17:15:12.676416+00:00",
-  "auto_rules": []
- },
- {
-  "key": "AC_CABLE_4x120",
-  "kind": "item",
-  "category": "ac_cables",
-  "category_title": "كابلات AC",
-  "name": "كابل تيار متردد AC نحاس 4×120 مم",
-  "unit": "متر",
-  "price": 0,
-  "label": null,
-  "pdf_url": null,
-  "specs": {},
-  "active": true,
-  "sort": 9,
   "updated_at": "2026-11-25T17:15:12.676416+00:00",
   "auto_rules": []
  },

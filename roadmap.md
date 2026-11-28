@@ -1,5 +1,5 @@
 # Roadmap
-- [ ] Round equation-sized panels upward to the nearest model-compatible count; verify 250,000 bill and synchronize live bot.
+- [x] Round equation-sized panels upward to the nearest model-compatible count; 250,000 bill selects one 8 kW with 10 panels, app quote and active bot readback verified. Publish the app to update installed copies; WhatsApp conversation not exercised.
 - [ ] Replace exact-divisor/fixed-17 string rules with voltage/MPPT/current-constrained minimum-string allocation; synchronize app, reports, active bot, settings and backups; verify regressions and quote flow.
 - [x] Correct matched LiPower 2012EMH/BZ6248SMH specifications in catalog and nine bot fallback arrays; active workflow readback verified, both signed-in quotes show corrected MPPT/efficiency, 225 tests passed, backups exported. Existing PDFs and sizing quantities retained.
 - [x] Audit Pylontech: refreshed Fidus Plus EN-SD-261026 PDF and two searchable profiles, corrected eight item specs, synchronized exact M1D 18.0864 kWh in app/bot/settings; 219 tests passed, signed-in specifications/PDF and 11-unit M1D quote verified; backups refreshed. Publication remains user-controlled.
