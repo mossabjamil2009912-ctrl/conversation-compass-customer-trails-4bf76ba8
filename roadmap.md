@@ -1,6 +1,6 @@
 # Roadmap
-- [ ] Reconnect GitHub API after workspace move (Nov 28 16:28 UTC); existing workspace connection is inaccessible to the project owner.
-- [ ] Reconnect n8n after workspace move (Nov 28 16:28 UTC); existing workspace connection is inaccessible to the project owner.
+- [x] Reconnect GitHub API after workspace move (Nov 28 16:28 UTC); fresh connection linked and project repository main branch access verified HTTP 200.
+- [x] Reconnect n8n after workspace move (Nov 28 16:28 UTC); fresh connection linked and active ACTES WhatsApp Bot v35 access verified HTTP 200.
 - [x] Round equation-sized panels upward to the nearest model-compatible count; 250,000 bill selects one 8 kW with 10 panels, app quote and active bot readback verified. Publish the app to update installed copies; WhatsApp conversation not exercised.
 - [ ] Replace exact-divisor/fixed-17 string rules with voltage/MPPT/current-constrained minimum-string allocation; synchronize app, reports, active bot, settings and backups; verify regressions and quote flow.
 - [x] Correct matched LiPower 2012EMH/BZ6248SMH specifications in catalog and nine bot fallback arrays; active workflow readback verified, both signed-in quotes show corrected MPPT/efficiency, 225 tests passed, backups exported. Existing PDFs and sizing quantities retained.
