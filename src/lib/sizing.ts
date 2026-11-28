@@ -1,6 +1,6 @@
 // Full equation sizing for 8–20 kW (Low Voltage) and 30/50/80/125 kW (High Voltage) systems.
 // Panels, inverter count and batteries come only from the equations + CRM catalog (no fixed presets).
-import { F, electricalLayout, type Formulas, type EqItem } from "@/lib/formulas";
+import { F, electricalLayout, maxPerString, type Formulas, type EqItem } from "@/lib/formulas";
 
 export type InvSpec = { key: string; name: string; kw: number; hv: boolean; three: boolean; price: number };
 export type InvPick = InvSpec & { units: number; cost: number };
@@ -35,11 +35,24 @@ export const rawPanels = (need: number, f: Formulas = F) => Math.max(1, Math.cei
 export const proposedPanels = (need: number, _hv: boolean, f: Formulas = F) => rawPanels(need, f);
 // "القدرة المقترحة": kWp of the actual panel count — inverters are sized on this, not on the raw need.
 export const proposedKwp = (need: number, hv: boolean, f: Formulas = F) => (proposedPanels(need, hv, f) * f.panelW) / 1000;
+// Round upward only, to the first electrically feasible count for this model and inverter count.
+export function feasiblePanels(panels: number, s: InvSpec, units: number, f: Formulas = F) {
+  const phase = s.hv ? "hv" : s.three;
+  const limits = f.pvLimits[s.key];
+  const slots = limits?.inputs.reduce((sum, n) => sum + n, 0) ?? Math.ceil(panels / maxPerString(phase, f));
+  const pvMax = f.pvMax[s.key] ?? s.kw;
+  const upper = Math.min(Math.floor(pvMax * 1000 / f.panelW + 1e-9) * units, maxPerString(phase, f) * slots * units);
+  for (let count = panels; count <= upper; count++) {
+    const layout = electricalLayout(count, phase, units, f, s.key);
+    if (layout.valid) return { panels: count, strings: layout.strings };
+  }
+  return null;
+}
 export const unitsFor = (s: InvSpec, need: number, loadKw = 0, f: Formulas = F) => {
   const panels = rawPanels(need, f);
   const first = Math.max(1, Math.ceil(loadKw / s.kw - 1e-9), pvUnits(proposedKwp(need, s.hv, f), f.pvMax?.[s.key] || s.kw, f.pvSafety));
   for (let units = first; units <= f.maxInverters; units++) {
-    if (electricalLayout(panels, s.hv ? "hv" : s.three, units, f, s.key).valid) return units;
+    if (feasiblePanels(panels, s, units, f)) return units;
   }
   return f.maxInverters + 1; // no electrically feasible option; callers filter it out
 };
@@ -78,8 +91,9 @@ export function inverterOptionsForLoad(items: EqItem[], need: number, loadKw: nu
 // The same model-specific electrical layout used by accessories and reports.
 export function panelsFor(need: number, inv: InvPick, f: Formulas = F) {
   const panels = rawPanels(need, f);
-  const layout = electricalLayout(panels, inv.hv ? "hv" : inv.three, inv.units, f, inv.key);
-  return { panels, strings: layout.strings };
+  const feasible = feasiblePanels(panels, inv, inv.units, f);
+  if (!feasible) throw new Error("لا يوجد توزيع ألواح صالح لهذا الإنفرتر ضمن حدود الدخل الكهربائي");
+  return feasible;
 }
 // Batteries: night kWh = daily × night% ; count = ⌈night ÷ (battery kWh × DoD)⌉ (HV at least hvMinBat).
 export function batteriesFor(need: number, nightPct: number, hv: boolean, f: Formulas = F) {
