@@ -15,16 +15,16 @@ describe("editable equations", () => {
 
 import { maxPerString, stringCount, stringLayout, DEFAULT_FORMULAS as DF } from "@/lib/formulas";
 describe("string division (Voc)", () => {
-  it("98 panels with a limit of 15 use 14 panels in each of 7 strings", () => {
+  it("98 panels with a limit of 15 use the fewest strings: 7 × 14", () => {
     const f = { ...DF, vmaxHV: 850 };
     expect(maxPerString("hv", f)).toBe(15);
-    expect(stringLayout(98, "hv", 2, f)).toEqual({ per: 14, strings: 7 });
+    expect(stringLayout(98, "hv", 2, f)).toMatchObject({ per: 14, strings: 7 });
   });
-  it("reduces the string length until division is exact without changing panel count", () => {
-    expect(stringLayout(96, "hv", 2, { ...DF, vmaxHV: 850 })).toEqual({ per: 12, strings: 8 });
+  it("96 panels with a limit of 15 use 7 strings (5 × 14 + 2 × 13), not 8", () => {
+    expect(stringLayout(96, "hv", 2, { ...DF, vmaxHV: 850 })).toMatchObject({ per: 14, strings: 7, lengths: [14, 14, 14, 14, 14, 13, 13] });
   });
-  it("keeps at least one equal string per inverter", () => {
-    expect(stringLayout(28, true, 3, DF)).toEqual({ per: 7, strings: 4 });
+  it("keeps at least one string per inverter: 28 panels on 3 inverters → 3 strings", () => {
+    expect(stringLayout(28, true, 3, DF)).toMatchObject({ per: 10, strings: 3 });
   });
   it("single phase max 9 per string", () => expect(maxPerString(false, DF)).toBe(9));
   it("three phase max 14 per string", () => expect(maxPerString(true, DF)).toBe(14));

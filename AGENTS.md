@@ -28,7 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
-- String allocation is centralized in `stringLayout` and ported to n8n: choose the largest exact panel-count divisor below the voltage limit, retaining at least one string per inverter, so sizing, accessories and explanations agree without adding panels.
+- String allocation is centralized in `stringLayout` and ported to n8n: use the fewest strings: ⌈panels ÷ max per string⌉, at least one per inverter, lengths differing by at most one panel (never equal-only divisors) — the user asked for the minimum string count.
 - Equation details expose structured breaker values alongside display steps: branch current uses each inverter's capacity and main current uses the total, allowing numerical regression tests without coupling them to Arabic copy.
 - Storage details report actual quote quantities and model-specific capacities without modifying sizing, so preset and manually edited quantities remain authoritative.
 

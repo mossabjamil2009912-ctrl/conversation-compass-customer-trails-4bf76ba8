@@ -11,5 +11,7 @@ describe("bot string allocation", () => {
     if (start < 0 || end < 0) throw new Error("Missing bot sizing functions");
     const allocate = new Function(`${code.slice(start, end)}; return ACTES_STRING_LAYOUT;`)() as (panels: number, max: number, inv: number) => { per: number; strings: number };
     expect(allocate(98, 15, 2)).toEqual({ per: 14, strings: 7 });
+    expect(allocate(96, 15, 2)).toEqual({ per: 14, strings: 7 });
+    expect(allocate(28, 14, 3)).toEqual({ per: 10, strings: 3 });
   });
 });
