@@ -678,8 +678,57 @@ export function QuoteBuilder({ pw, initialCustomerId }: { pw: string; initialCus
     setNotes(qt.notes ?? ""); setNo(qt.quote_no); setShowHist(false);
   };
 
+  // Wheel anywhere on the screen scrolls the items table (desktop layout locks outer scroll);
+  // mouse click-and-drag on the table scrolls it too, without selecting the row under the drag.
+  const rootRef = useRef<HTMLDivElement>(null);
+  const tableBoxRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const root = rootRef.current; if (!root) return;
+    const canScroll = (el: HTMLElement | null, dy: number) => {
+      for (; el && el !== root; el = el.parentElement) {
+        const oy = getComputedStyle(el).overflowY;
+        if ((oy === "auto" || oy === "scroll") && el.scrollHeight > el.clientHeight + 1) {
+          if (dy > 0 ? el.scrollTop + el.clientHeight < el.scrollHeight - 1 : el.scrollTop > 0) return true;
+        }
+      }
+      return false;
+    };
+    const onWheel = (e: WheelEvent) => {
+      if (e.ctrlKey || getComputedStyle(root).overflowY !== "hidden") return;
+      const box = tableBoxRef.current;
+      if (!box || canScroll(e.target as HTMLElement, e.deltaY)) return;
+      e.preventDefault(); box.scrollTop += e.deltaY;
+    };
+    let drag: { y: number; top: number; moved: boolean } | null = null;
+    let suppress = false;
+    const onDown = (e: PointerEvent) => {
+      const box = tableBoxRef.current;
+      if (e.pointerType !== "mouse" || e.button !== 0 || !box || !box.contains(e.target as Node)) return;
+      if ((e.target as HTMLElement).closest("input,button,select,textarea")) return;
+      drag = { y: e.clientY, top: box.scrollTop, moved: false };
+    };
+    const onMove = (e: PointerEvent) => {
+      const box = tableBoxRef.current; if (!drag || !box) return;
+      const dy = e.clientY - drag.y;
+      if (!drag.moved && Math.abs(dy) < 6) return;
+      drag.moved = true; e.preventDefault(); box.scrollTop = drag.top - dy;
+    };
+    const onUp = () => { if (drag?.moved) suppress = true; drag = null; };
+    const onClick = (e: MouseEvent) => { if (suppress) { suppress = false; e.stopPropagation(); e.preventDefault(); } };
+    root.addEventListener("wheel", onWheel, { passive: false });
+    root.addEventListener("pointerdown", onDown);
+    window.addEventListener("pointermove", onMove);
+    window.addEventListener("pointerup", onUp);
+    root.addEventListener("click", onClick, true);
+    return () => {
+      root.removeEventListener("wheel", onWheel); root.removeEventListener("pointerdown", onDown);
+      window.removeEventListener("pointermove", onMove); window.removeEventListener("pointerup", onUp);
+      root.removeEventListener("click", onClick, true);
+    };
+  }, []);
+
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] gap-3 p-3 lg:h-full lg:grid-cols-[minmax(0,1fr)_360px] lg:overflow-hidden">
+    <div ref={rootRef} className="grid grid-cols-[minmax(0,1fr)] gap-3 p-3 lg:h-full lg:grid-cols-[minmax(0,1fr)_360px] lg:overflow-hidden">
       <section className="flex min-h-0 min-w-0 flex-col gap-3">
         <div className="flex flex-wrap items-center gap-2">
           <h2 className="flex items-center gap-2 text-lg font-bold"><FilePlus2 className="h-5 w-5 text-primary" />إنشاء عرض سعر</h2>
@@ -843,7 +892,7 @@ export function QuoteBuilder({ pw, initialCustomerId }: { pw: string; initialCus
               <button onClick={addCustom} className="flex items-center justify-center gap-1 rounded-lg bg-primary px-4 py-2 text-sm font-bold text-primary-foreground"><Plus className="h-4 w-4" />إضافة</button>
             </div>
           ) : (
-            <div className="min-h-0 flex-1 overflow-auto">
+            <div ref={tableBoxRef} className="min-h-0 flex-1 cursor-grab select-none overflow-auto overscroll-contain active:cursor-grabbing" style={{ touchAction: "pan-x pan-y" }}>
               <table className="w-full text-sm">
                 <thead className="sticky top-0 z-10 bg-card text-xs text-muted-foreground"><tr className="border-b"><th className="w-10 p-2" /><th className="p-2 text-right">الصنف</th><th className="p-2 text-right">السعر</th><th className="w-40 p-2 text-right">الكمية</th></tr></thead>
                 <tbody>
