@@ -1,0 +1,20 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1795879810645,
+      "tag": "0000_import_crm_schema",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1795879944570,
+      "tag": "0001_ticket_seq_continue",
+      "breakpoints": true
+    }
+  ]
+}

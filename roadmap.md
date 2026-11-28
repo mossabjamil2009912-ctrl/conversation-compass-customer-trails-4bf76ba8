@@ -1,0 +1,60 @@
+# Roadmap
+- [ ] Replace exact-divisor/fixed-17 string rules with voltage/MPPT/current-constrained minimum-string allocation; synchronize app, reports, active bot, settings and backups; verify regressions and quote flow.
+- [x] Correct matched LiPower 2012EMH/BZ6248SMH specifications in catalog and nine bot fallback arrays; active workflow readback verified, both signed-in quotes show corrected MPPT/efficiency, 225 tests passed, backups exported. Existing PDFs and sizing quantities retained.
+- [x] Audit Pylontech: refreshed Fidus Plus EN-SD-261026 PDF and two searchable profiles, corrected eight item specs, synchronized exact M1D 18.0864 kWh in app/bot/settings; 219 tests passed, signed-in specifications/PDF and 11-unit M1D quote verified; backups refreshed. Publication remains user-controlled.
+- [x] Reconnect GitHub API after the latest workspace move (Nov 28 01:53 UTC); repository access verified HTTP 200, daily backup schedules active, backup job reads the linked credentials.
+- [x] Reconnect n8n after the latest workspace move (Nov 28 01:53 UTC); workflow "ACTES WhatsApp Bot v35" active (version 110), cabinet value 112.5 confirmed.
+- [x] Audit Hithium/HeroEE matching datasheets: refresh HeroEE 16 PDF/profile, five item specs and 112.5 kWh cabinet capacity in app/bot/settings; 214 tests passed, signed-in specs/PDF verified, backups refreshed. Publication remains user-controlled.
+- [x] Connect GitHub API in the new workspace (Nov 28) and verify repository access.
+- [x] Connect n8n in the new workspace (Nov 28) and verify workflow access.
+- [x] Match confirmed inverter specifications and sizing limits to current Deye/Solis PDFs; synchronized app/bot defaults and saved formulas, refreshed backups, 209 tests passed and signed-in Deye 50 quote verified.
+- [x] Refresh matching Solis 6/8/20/80/125 datasheets in bot/platform, rebuild search/profiles and export backups; preserve 12/30/50 model-specific files.
+- [x] Refresh Deye: five matching series, eight bot PDFs and ten platform records; regenerated chunks/profiles, saved catalog snapshots and verified all URLs plus seven tests.
+- [ ] Publish refreshed bot datasheets and device-cache update (blocked: user must publish).
+- [x] Clarify BCU, EBC and battery DC protection separately with names, quantities and existing equations; 21 tests passed, isolated mobile/desktop display checked. Signed-in quote flow unavailable (user-managed auth); publication remains user-controlled.
+- [x] Show battery quantity, per-unit capacity, total capacity and existing calculation in equation details; 24 tests passed, isolated mobile/desktop display and close checked. Signed-in quote flow unavailable (user-managed auth cannot mint a session).
+- [x] Show branch breaker count/current and main breaker current in equation details; 10 tests passed and isolated desktop/mobile display checked; signed-in quote flow unavailable (no session).
+- [x] Connect GitHub API after latest workspace move (Nov 24); verified HTTP 200.
+- [x] Connect n8n after latest workspace move (Nov 24); verified HTTP 200.
+- [x] Equal strings by reducing panels per string until division is exact (app + bot), with thermal safety terminology; signed-in quote screen and live WhatsApp conversation remain unverified (no available session).
+- [x] Reconnect n8n in new workspace
+- [x] ACTS: database tables + server actions
+- [x] ACTS: public app at /acts (quote, engineers directory, talent registration) + rating link page
+- [x] ACTS: CRM admin screen (registrations, engineers, service requests, reviews/reports, talent base)
+- [x] Verify quote + registration end-to-end in browser (rating flow not yet clicked through)
+- [x] Import actes-crm from GitHub into this project (code, schema, 2026-10-31 data snapshot, chat files)
+- [x] Load newer data from actes-crm-data-backup (2026-11-15)
+- [x] Reconnect GitHub connector
+- [x] Turn on the daily GitHub backup schedule (two runs nightly, one commit each)
+- [x] Merge customers/messages/tickets missing from the Nov 15 backup (from the Nov 14 one)
+- [x] Point n8n at the new address (this project now owns actes-crm.lovable.app)
+- [ ] Republish so the faster backup code is live (blocked: user must publish)
+- [x] Residential only: remove the 70% day / 30% night option (bot + CRM + ACTES)
+- [x] Connect GitHub API in the new workspace
+- [x] Equations screen: group every equation with all its inputs
+- [x] Connect GitHub API again (project moved to another workspace)
+- [x] Connect n8n again (project moved to another workspace)
+- [x] Global switch: size systems by equations or by ready-made ranges (app + bot)
+- [x] Connect GitHub API (project moved to another workspace, Nov 17)
+- [x] Connect n8n (project moved to another workspace, Nov 17)
+- [x] Ranges mode: business system ranges editable by hand (app + bot)
+
+- [x] Cabinet ±tolerance rule + ordered storage equations (app, bot)
+- [x] Reconnect GitHub API and n8n in the new workspace
+- [x] Catalog platform inside this project: catalogs + PDFs moved here, /catalogs page, viewer, admin
+- [x] Catalog smart assistant here with short, direct answers
+- [x] CRM "منصة الكتالوجات" button opens the internal catalog page
+- [x] Long-press a chat: "delete" (hide on all devices) and "delete permanently" (block number, hide future messages)
+- [x] Hold the "المحادثات" tab 5 s: view deleted/blocked chats and restore them
+
+- [x] Connect GitHub API in the new workspace
+- [x] Connect n8n in the new workspace
+- [x] Brand choice (Deye/Solis) after inverter size (app + bot)
+
+## Import into new project (Nov 25)
+- [x] Import code from GitHub repo conversation-compass-1d5f54f3
+- [x] Recreate database tables + import Nov 25 backup (all row counts match) + upload 141 stored files
+- [x] Enter dashboard password, bot secret, flow PIN
+- [x] Reconnect GitHub API and n8n connectors (completed in the new workspace Nov 28)
+- [ ] Point n8n bot at this project's published address (blocked: publish + user decision)
+- [ ] Rebuild catalog search pages (not in backup; regenerate from catalog admin)

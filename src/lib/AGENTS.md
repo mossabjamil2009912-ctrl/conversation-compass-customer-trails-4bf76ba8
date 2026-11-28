@@ -1,0 +1,8 @@
+- M1D storage uses its own `RACK_M1D_*` + `KIT_M1D` items (M5 rack sizes) in `storage.ts` ↔ bot `ACTES_STORAGE_*` — change together.
+- LV battery brand choice: `lv-battery.ts` ↔ bot `ACTES_LVBAT` (16 kWh, sized systems) and `ACTES_RESBAT` (5.12 kWh, ready-made home systems) — change together.
+- Catalog platform (`/catalogs`): `catalog_*` tables + private `catalogs` bucket via `catalogs.functions.ts`; assistant (`catalog-assistant.server.ts`) reads all `catalog_profiles` + page search — uploads must build a profile.
+- Chat deletion is soft (`customers.deleted_at`/`blocked`/`hidden_before`); bot-message uses `chat-visibility.ts` — deleted chats stay restorable.
+- Inverter brand choice: `groupBySize`/`inverterOptions`/`inverterOptionsForLoad` in `sizing.ts` ↔ bot `ACTES_BRAND` + `ACTES_LOAD_OPTS` (szGroups, szLoad stored in pump_capacity, step `sz_brand_ask`) — peak load lists size+count options, then brand; change together.
+- Inverter panel capacity: `pvUsable` in `sizing.ts` (formulas `pvMax` per key × `pvSafety`; `pvUnits` drops one inverter while panels ≤ real pvMax) ↔ bot `szUnits`/`szF` — change together — no fixed DC/AC ratios; every inverter needs a `pvMax`.
+- Voltage choice (commercial): `hvPref` on `inverterOptions`/`inverterOptionsForLoad` + `volt` in QuoteBuilder ↔ bot step `sz_volt_ask` (`szVolt`, held on phase_type 'lv'/'hv' until szApply) — change together.
+- AC cable inverter→panel: `acCableKey`/`withAcCables` in `formulas.ts` ↔ bot `ACTES_AC_CABLE` (inside ACTES_EQUATIONS) — metres + section tables (`acTable1P`/`acTable3P`) editable in formulas, items `AC_CABLE_*` (category ac_cables) — change together.

@@ -1,0 +1,1 @@
+SELECT setval('public.support_ticket_seq', 1009, true);
