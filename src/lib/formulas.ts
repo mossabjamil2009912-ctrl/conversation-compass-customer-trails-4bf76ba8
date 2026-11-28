@@ -141,7 +141,7 @@ export const acBreakerAmps = (watts: number, three: boolean, f: Formulas = F) =>
 export type EqItem = { key: string; name: string; unit: string | null; price: number | string | null; category: string; specs?: unknown; active?: boolean; kind?: string };
 export type EqLine = { key: string; name: string; unit: string | null; price: number; qty: number; specs: string[]; auto?: boolean };
 const specsOfItem = (r: EqItem) => (Array.isArray(r.specs) ? (r.specs as unknown[]).map(String) : []);
-export function applyEquations<L extends EqLine>(lines: L[], items: EqItem[], keyOf: (l: L) => string | null, f: Formulas = F): L[] {
+export function applyEquations<L extends EqLine>(lines: L[], items: EqItem[], keyOf: (l: L) => string | null, f: Formulas = F, type?: "res" | "com"): L[] {
   const ok = items.filter((i) => i.active !== false && (i.kind ?? "item") === "item");
   const find = (k: string) => ok.find((i) => i.key === k);
   const itemOf = (l: L) => find(l.key) ?? (keyOf(l) ? find(keyOf(l)!) : undefined);
@@ -175,7 +175,9 @@ export function applyEquations<L extends EqLine>(lines: L[], items: EqItem[], ke
     };
     for (const [re, w] of ACC) add(re, w);
   }
-  return withAcCables(applyEquationsInner(lines, ok, keyOf, f, strings, invQty), ok, keyOf, f.acCablePerInv, f);
+  const eqOut = applyEquationsInner(lines, ok, keyOf, f, strings, invQty);
+  // Residential systems never take the inverter→panel AC cable.
+  return type === "res" ? eqOut.filter((l) => !/^AC_CABLE_/.test(l.key)) : withAcCables(eqOut, ok, keyOf, f.acCablePerInv, f);
 }
 
 // ===== AC cable inverter → panel (ported to the bot as ACTES_AC_CABLE) =====
@@ -184,7 +186,7 @@ export const AC_CABLE_M = 4;
 const AC_1P: [number, number][] = [[8, 10], [16, 25]];
 const AC_3P: [number, number][] = [[20, 10], [30, 16], [50, 35], [80, 70], [125, 120]];
 export function acCableKey(kw: number, three: boolean, f?: Pick<Formulas, "acTable1P" | "acTable3P">): string | null {
-  if (kw === 12) return null; // 12 kW inverters take no AC cable
+  if (kw === 8 || kw === 12) return null; // 8 and 12 kW inverters take no AC cable
   const row = (three ? f?.acTable3P ?? AC_3P : f?.acTable1P ?? AC_1P).find(([k]) => kw <= k);
   return row ? `AC_CABLE_${three ? 4 : 3}x${row[1]}` : null;
 }

@@ -3,7 +3,8 @@ import { acCableKey, applyEquations, DEFAULT_FORMULAS } from "@/lib/formulas";
 
 describe("AC cable inverter → panel", () => {
   it("picks cross-section by inverter size", () => {
-    expect(acCableKey(8, false)).toBe("AC_CABLE_3x10");
+    expect(acCableKey(8, false)).toBeNull();
+    expect(acCableKey(8, true)).toBeNull();
     expect(acCableKey(16, false)).toBe("AC_CABLE_3x25");
     expect(acCableKey(20, true)).toBe("AC_CABLE_4x10");
     expect(acCableKey(125, true)).toBe("AC_CABLE_4x120");
@@ -35,5 +36,22 @@ describe("AC cable metres per inverter is editable", () => {
   });
   it("uses edited section table", () => {
     expect(acCableKey(50, true, { acTable1P: [], acTable3P: [[60, 50]] })).toBe("AC_CABLE_4x50");
+  });
+});
+
+describe("AC cable scope", () => {
+  const items = [
+    { key: "PV", name: "p", unit: null, price: 1, category: "panels" },
+    { key: "INV_DEYE_16K_1P", name: "i", unit: null, price: 1, category: "inverters" },
+    { key: "AC_CABLE_3x25", name: "c", unit: "م", price: 9, category: "ac_cables" },
+  ];
+  const L = (key: string, qty: number) => ({ key, name: key, unit: null, price: 1, qty, specs: [] });
+  it("residential systems get no AC cable", () => {
+    const o = applyEquations([L("PV", 20), L("INV_DEYE_16K_1P", 1)], items, () => null, DEFAULT_FORMULAS, "res");
+    expect(o.some((l) => l.key.startsWith("AC_CABLE_"))).toBe(false);
+  });
+  it("commercial 16 kW still gets AC cable", () => {
+    const o = applyEquations([L("PV", 20), L("INV_DEYE_16K_1P", 1)], items, () => null, DEFAULT_FORMULAS, "com");
+    expect(o.find((l) => l.key === "AC_CABLE_3x25")?.qty).toBe(4);
   });
 });

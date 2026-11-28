@@ -644,7 +644,7 @@ export function QuoteBuilder({ pw, initialCustomerId }: { pw: string; initialCus
       if (r) out.push({ key: r.key, name: r.name, unit: r.unit, price: Number(r.price ?? 0), qty, specs: specsOf(r) });
     }
     if (!out.length) return setMsg("أصناف هذه المنظومة غير متوفرة في قائمة الأصناف");
-    const t = p.type ?? "res", full = withAuto(applyEquations(out, items as EqItem[], catalogKeyFor), t, new Set());
+    const t = p.type ?? "res", full = withAuto(applyEquations(out, items as EqItem[], catalogKeyFor, undefined, t), t, new Set());
     setQuoteType(t); setDismissed(new Set());
     setHvBase(hvCapacity(full, items as EqItem[]) > 0 ? full : null); setStorage("h112s"); setStGroup("bat");
     setLines(Object.fromEntries(full.map((l) => [l.key, l])));
