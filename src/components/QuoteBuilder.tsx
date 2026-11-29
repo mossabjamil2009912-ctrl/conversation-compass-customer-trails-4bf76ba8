@@ -13,6 +13,7 @@ import { inverterOptions, inverterOptionsForLoad, buildSystem, groupBySize, bran
 import { lvChoices, lvCatalogItem, lvBatOf, lvBatSizes, LV_BAT_LABELS, LV_SIZE_OF, type LvBatOpt } from "@/lib/lv-battery";
 import { applyStorage, hvCapacity, storageAvailable, STORAGE_LABELS, STORAGE_GROUPS, type StorageChoice, type StorageGroup } from "@/lib/storage";
 import logoClean from "@/assets/actes-logo-clean.png";
+import { Button } from "@/components/ui/button";
 
 type Row = Awaited<ReturnType<typeof listCatalog>>[number];
 type Line = { key: string; name: string; unit: string | null; price: number; qty: number; specs: string[]; auto?: boolean };
@@ -415,12 +416,12 @@ async function quotePdfBase64(no: string, cust: { name: string; phone: string; c
   return pdf.output("datauristring").split(",")[1]!;
 }
 
-export function QuoteBuilder({ pw, initialCustomerId }: { pw: string; initialCustomerId?: string | null }) {
+export function QuoteBuilder({ pw, initialCustomerId, userMode = false }: { pw: string; initialCustomerId?: string | null; userMode?: boolean }) {
   const listC = useServerFn(listCatalog), listCu = useServerFn(listCustomers), save = useServerFn(saveQuote), sendA = useServerFn(sendAttachment), listQ = useServerFn(listQuotes), ensureC = useServerFn(ensureCustomerByPhone), upPdf = useServerFn(uploadQuotePdf);
   const [sharePhone, setSharePhone] = useState("");
-  const { data: rows = [] } = useQuery(offlineQuery({ queryKey: ["catalog"], queryFn: () => listC({ data: { pw } }) }));
-  const { data: customers = [], refetch: refetchCu } = useQuery(offlineQuery({ queryKey: ["quote-customers"], queryFn: () => listCu({ data: { pw } }) }));
-  const { data: quotes = [], refetch: refetchQ } = useQuery(offlineQuery({ queryKey: ["quotes"], queryFn: () => listQ({ data: { pw } }) }));
+  const { data: rows = [] } = useQuery(offlineQuery({ queryKey: userMode ? ["user-quote", "catalog"] : ["catalog"], queryFn: () => listC({ data: { pw } }) }));
+  const { data: customers = [], refetch: refetchCu } = useQuery(offlineQuery({ queryKey: userMode ? ["user-quote", "customers"] : ["quote-customers"], queryFn: () => userMode ? Promise.resolve([]) : listCu({ data: { pw } }) }));
+  const { data: quotes = [], refetch: refetchQ } = useQuery(offlineQuery({ queryKey: userMode ? ["user-quote", "quotes"] : ["quotes"], queryFn: () => listQ({ data: { pw } }) }));
 
   const [active, setActive] = useState("inverters");
   const [q, setQ] = useState("");
@@ -454,9 +455,9 @@ export function QuoteBuilder({ pw, initialCustomerId }: { pw: string; initialCus
   const [nightNeed, setNightNeed] = useState<number | null>(null); // customer night kWh — cabinets/Pylontech compare to this
   const getKwh = useServerFn(getKwhPrice);
   const saveKwh = useServerFn(setKwhPrice);
-  const { data: kwhData, refetch: refetchKwh } = useQuery(offlineQuery({ queryKey: ["kwh_price"], queryFn: () => getKwh({ data: { pw } }) }));
+  const { data: kwhData, refetch: refetchKwh } = useQuery(offlineQuery({ queryKey: userMode ? ["user-quote", "kwh_price"] : ["kwh_price"], queryFn: () => getKwh({ data: { pw } }) }));
   const getF = useServerFn(getFormulas);
-  const { data: fData } = useQuery(offlineQuery({ queryKey: ["formulas"], queryFn: () => getF({ data: { pw } }) }));
+  const { data: fData } = useQuery(offlineQuery({ queryKey: userMode ? ["user-quote", "formulas"] : ["formulas"], queryFn: () => getF({ data: { pw } }) }));
   if (fData?.formulas) applyFormulas(fData.formulas);
   const kwhPrice = kwhData?.kwh_price ?? DEFAULT_KWH_PRICE;
   const [kwhEdit, setKwhEdit] = useState<string | null>(null);
@@ -733,13 +734,13 @@ export function QuoteBuilder({ pw, initialCustomerId }: { pw: string; initialCus
   }, []);
 
   return (
-    <div ref={rootRef} className="grid grid-cols-[minmax(0,1fr)] gap-3 p-3 lg:h-full lg:grid-cols-[minmax(0,1fr)_360px] lg:overflow-hidden">
+    <div ref={rootRef} className={`grid grid-cols-[minmax(0,1fr)] gap-3 p-3 lg:h-full lg:overflow-hidden ${userMode && !path ? "" : "lg:grid-cols-[minmax(0,1fr)_360px]"}`}>
       <section className="flex min-h-0 min-w-0 flex-col gap-3">
         <div className="flex flex-wrap items-center gap-2">
           <h2 className="flex items-center gap-2 text-lg font-bold"><FilePlus2 className="h-5 w-5 text-primary" />إنشاء عرض سعر</h2>
           <div className="mr-auto flex flex-wrap items-center gap-1">
             {(["res", "com"] as const).map((k) => (
-              <button key={k} type="button" onClick={() => { setPath(path === k ? null : k); if (k === "res" && dn === 30) setDn(50); setComM(null); setTiers(null); setInvs(null); setInvKw(null); setEq(null); setDaily(""); }} className={`rounded-lg px-3 py-1.5 text-xs font-bold ${path === k ? "bg-primary text-primary-foreground" : "bg-muted hover:bg-muted/70"}`}>{k === "res" ? "سكني" : "تجاري"}</button>
+              <Button key={k} type="button" size={userMode ? "lg" : "sm"} variant={path === k ? "default" : "secondary"} onClick={() => { setPath(path === k ? null : k); if (k === "res" && dn === 30) setDn(50); setComM(null); setTiers(null); setInvs(null); setInvKw(null); setEq(null); setDaily(""); }} className="font-bold">{k === "res" ? "سكني" : "تجاري"}</Button>
             ))}
             {path === "com" && (["bill", "kwh", "diesel"] as const).map((m) => (
               <button key={m} type="button" onClick={() => { setComM(m); setDaily(""); }} className={`rounded-lg border px-2 py-1.5 text-xs font-semibold ${comM === m ? "border-primary bg-primary/10 text-primary" : "bg-card"}`}>{m === "bill" ? "فاتورة" : m === "kwh" ? "استهلاك شهري" : "الديزل"}</button>
@@ -756,7 +757,7 @@ export function QuoteBuilder({ pw, initialCustomerId }: { pw: string; initialCus
           </div>
           <div className="flex items-center gap-1 text-xs">
             <span className="text-muted-foreground">سعر الكيلووات:</span>
-            {kwhEdit === null
+            {userMode ? <span className="font-bold">{kwhPrice} ريال</span> : kwhEdit === null
               ? <button type="button" onClick={() => setKwhEdit(String(kwhPrice))} className="rounded-lg border bg-card px-2 py-1 font-bold">{kwhPrice} ريال</button>
               : <><input autoFocus value={kwhEdit} onChange={(e) => setKwhEdit(e.target.value.replace(/[^\d.]/g, ""))} inputMode="decimal" className="w-16 rounded-lg border bg-card px-2 py-1" />
                 <button type="button" onClick={saveKwhPrice} className="rounded-lg bg-primary px-2 py-1 font-bold text-primary-foreground">حفظ</button>
@@ -873,6 +874,7 @@ export function QuoteBuilder({ pw, initialCustomerId }: { pw: string; initialCus
             </>); })()}
           </div>
         )}
+        {(!userMode || path) && <>
         <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-5">
           {[...TABLES.slice(0, -1), ...Object.keys(byCat).filter((k) => !TABLES.some((t) => t.k === k)).map((k) => ({ k, t: byCat[k]?.[0]?.category_title ?? k, i: Box })), TABLES[TABLES.length - 1]!].map((t) => { const n = countIn(t.k), all = t.k === "custom" ? 0 : byCat[t.k]?.length ?? 0; return (
             <button key={t.k} onClick={() => { setActive(t.k); setQ(""); }}
@@ -921,13 +923,14 @@ export function QuoteBuilder({ pw, initialCustomerId }: { pw: string; initialCus
             </div>
           )}
         </div>
+        </>}
       </section>
 
-      <aside className="flex min-h-0 min-w-0 flex-col gap-1.5 rounded-xl border bg-card p-2 shadow-sm">
-        <select value={custId ?? ""} onChange={(e) => pickCustomer(e.target.value)} className="rounded-md border bg-background px-2 py-1 text-xs">
+      {(!userMode || path) && <aside className="flex min-h-0 min-w-0 flex-col gap-1.5 rounded-xl border bg-card p-2 shadow-sm">
+        {!userMode && <select value={custId ?? ""} onChange={(e) => pickCustomer(e.target.value)} className="rounded-md border bg-background px-2 py-1 text-xs">
           <option value="">— العميل: جديد / بدون —</option>
           {customers.map((c) => <option key={c.id} value={c.id}>{c.name || c.phone} {c.name ? `(${c.phone})` : ""}</option>)}
-        </select>
+        </select>}
         <div className="grid grid-cols-3 gap-1">
           <input value={cust.name} onChange={(e) => setCust({ ...cust, name: e.target.value })} placeholder="الاسم" className="min-w-0 rounded-md border bg-background px-1.5 py-1 text-xs" />
           <input value={cust.city} onChange={(e) => setCust({ ...cust, city: e.target.value })} placeholder="المدينة" className="min-w-0 rounded-md border bg-background px-1.5 py-1 text-xs" />
@@ -973,11 +976,12 @@ export function QuoteBuilder({ pw, initialCustomerId }: { pw: string; initialCus
           <div className="fixed inset-0 z-50 flex items-center justify-center bg-ink/60 p-4" onClick={() => !busy && setShare(false)}>
             <div className="flex max-h-[80vh] w-full max-w-md flex-col gap-2 rounded-xl bg-card p-3 shadow-xl" onClick={(e) => e.stopPropagation()}>
               <div className="flex items-center justify-between"><b>إرسال عرض السعر PDF إلى</b><button onClick={() => setShare(false)}><X className="h-4 w-4" /></button></div>
-              <form onSubmit={(e) => { e.preventDefault(); void shareToPhone(); }} className="flex gap-1.5 rounded-lg border-2 border-primary/40 p-2">
+              <form onSubmit={(e) => { e.preventDefault(); void (userMode ? openWhatsApp() : shareToPhone()); }} className="flex gap-1.5 rounded-lg border-2 border-primary/40 p-2">
                 <input dir="ltr" value={sharePhone} onChange={(e) => setSharePhone(e.target.value.replace(/[^\d+]/g, ""))} inputMode="tel" placeholder="رقم واتساب مثل 77XXXXXXX" className="min-w-0 flex-1 rounded-md border bg-background px-3 py-2 text-sm" />
                 <button type="submit" disabled={busy} className="rounded-md bg-primary px-3 text-sm font-bold text-primary-foreground disabled:opacity-50">إرسال</button>
               </form>
               <button type="button" disabled={busy} onClick={() => void openWhatsApp()} className="flex items-center justify-center gap-1.5 rounded-lg bg-primary py-2 text-sm font-bold text-primary-foreground disabled:opacity-50">إرسال ملف PDF عبر واتساب (بدون قيود)</button>
+              {!userMode && <>
               <p className="text-center text-[11px] text-muted-foreground">أو اختر من المحادثات</p>
               <input value={shareQ} onChange={(e) => setShareQ(e.target.value)} placeholder="بحث بالاسم أو الرقم" className="rounded-lg border bg-background px-3 py-2 text-sm" />
               <div className="min-h-0 flex-1 overflow-y-auto">
@@ -986,6 +990,7 @@ export function QuoteBuilder({ pw, initialCustomerId }: { pw: string; initialCus
                     <span className="font-semibold">{c.name || "بدون اسم"}</span><span dir="ltr" className="text-xs text-muted-foreground">{c.phone}</span>
                   </button>))}
               </div>
+              </>}
               {busy && <p className="text-center text-xs text-primary">جارٍ إنشاء الملف وإرساله...</p>}
             </div>
           </div>
@@ -1010,7 +1015,7 @@ export function QuoteBuilder({ pw, initialCustomerId }: { pw: string; initialCus
         {generated && (
           <button onClick={doSave} disabled={busy} className="flex items-center justify-center gap-1 rounded-md border-2 border-primary py-1 text-xs font-bold text-primary transition hover:bg-primary/10 disabled:opacity-50 animate-in fade-in"><Save className="h-3.5 w-3.5" />{busy ? "جارٍ الحفظ..." : "حفظ عرض السعر"}</button>
         )}
-      </aside>
+      </aside>}
     </div>
   );
 }

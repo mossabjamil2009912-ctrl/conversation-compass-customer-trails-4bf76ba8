@@ -48,6 +48,10 @@ import { Users as UsersIcon } from "lucide-react";
 import logo from "@/assets/actes-logo.png";
 import logoClean from "@/assets/actes-logo-clean.png";
 import logoWhite from "@/assets/actes-logo-white.png";
+import { AccessLogin } from "@/components/AccessLogin";
+import { getAccess, logoutAccess } from "@/lib/quote-access.functions";
+import { Button } from "@/components/ui/button";
+import { LogOut } from "lucide-react";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -119,41 +123,29 @@ function fmt(t: string) {
 
 function Index() {
   const [pw, setPw] = useState<string | null>(null);
-  useEffect(() => { setPw(localStorage.getItem(PW_KEY)); }, []);
-  if (!pw) return <Login onOk={(p) => { localStorage.setItem(PW_KEY, p); setPw(p); }} />;
-  return <Dashboard pw={pw} onLogout={() => { localStorage.removeItem(PW_KEY); setPw(null); }} />;
-}
-
-function Login({ onOk }: { onOk: (p: string) => void }) {
-  const list = useServerFn(listCustomers);
-  const [v, setV] = useState("");
-  const [err, setErr] = useState("");
-  const [busy, setBusy] = useState(false);
-  return (
-    <div dir="rtl" className="flex min-h-screen items-center justify-center bg-background p-6">
-      <FrontendRedirect />
-      <form
-        className="w-full max-w-sm space-y-4 rounded-2xl border border-border bg-card p-6 shadow-sm"
-        onSubmit={async (e) => {
-          e.preventDefault(); setBusy(true); setErr("");
-          try { await list({ data: { pw: v } }); onOk(v); }
-          catch { setErr("كلمة المرور غير صحيحة"); }
-          finally { setBusy(false); }
-        }}
-      >
-        <div className="flex flex-col items-center gap-1 text-primary"><img src={logo} alt="ACTES أكتس" className="h-16 w-auto" /><h1 className="text-xl font-bold">محادثات العملاء</h1></div>
-        <label className="block text-sm text-muted-foreground">كلمة مرور اللوحة</label>
-        <div className="relative">
-          <Lock className="absolute right-3 top-2.5 h-4 w-4 text-muted-foreground" />
-          <input type="password" value={v} onChange={(e) => setV(e.target.value)} className="w-full rounded-lg border border-input bg-background py-2 pl-3 pr-9 outline-none focus:ring-2 focus:ring-ring" />
-        </div>
-        {err && <p className="text-sm text-destructive">{err}</p>}
-        <button disabled={busy || !v} className="w-full rounded-lg bg-primary py-2.5 font-semibold text-primary-foreground disabled:opacity-60">
-          {busy ? "جاري الدخول..." : "دخول"}
-        </button>
-      </form>
-    </div>
-  );
+  const [mode, setMode] = useState<"user" | "admin" | null>(null);
+  const get = useServerFn(getAccess), logout = useServerFn(logoutAccess);
+  const qc = useQueryClient();
+  useEffect(() => { let active = true; void get().then((r) => {
+    if (!active) return;
+    if (r.mode === "user") { setMode("user"); setPw(""); }
+    else if (r.mode === "admin") { const saved = localStorage.getItem(PW_KEY); if (saved) { setPw(saved); setMode("admin"); } }
+  }).catch(() => {}); return () => { active = false; }; }, [get]);
+  const onLogout = () => { void logout().then(() => { localStorage.removeItem(PW_KEY); qc.clear(); setPw(null); setMode(null); }); };
+  if (!mode || pw === null) return <AccessLogin onOk={(m, p) => {
+    qc.clear(); localStorage.removeItem(PW_KEY);
+    if (m === "admin") localStorage.setItem(PW_KEY, p);
+    setPw(p); setMode(m);
+  }} />;
+  if (mode === "user") return <div dir="rtl" className="flex min-h-screen flex-col bg-background lg:h-screen lg:overflow-hidden">
+    <FrontendRedirect />
+    <header className="flex shrink-0 items-center justify-between border-b border-border px-4 py-3">
+      <img src={logo} alt="ACTES أكتس" className="h-10 w-auto" />
+      <Button variant="ghost" size="sm" onClick={onLogout}><LogOut />تسجيل الخروج</Button>
+    </header>
+    <div className="min-h-0 flex-1"><QuoteBuilder pw="" userMode /></div>
+  </div>;
+  return <Dashboard pw={pw} onLogout={onLogout} />;
 }
 
 function Dashboard({ pw, onLogout }: { pw: string; onLogout: () => void }) {
@@ -343,6 +335,7 @@ function Dashboard({ pw, onLogout }: { pw: string; onLogout: () => void }) {
             ))}
           </nav>
           <div className="flex shrink-0 items-center gap-1">
+            <Button variant="ghost" size="icon" aria-label="تسجيل الخروج" title="تسجيل الخروج" onClick={onLogout}><LogOut /></Button>
             <ConnectionSettings pw={pw} />
             <button onClick={toggleDark} aria-label={dark ? "الوضع الفاتح" : "الوضع الليلي"} className="rounded-md p-1.5 hover:bg-ink-foreground/10">
               {dark ? <Moon className="h-4 w-4" /> : <Sun className="h-4 w-4" />}

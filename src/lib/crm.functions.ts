@@ -227,7 +227,8 @@ export const sendAttachment = createServerFn({ method: "POST" })
 export const uploadQuotePdf = createServerFn({ method: "POST" })
   .inputValidator((d) => z.object({ pw: z.string(), file_name: z.string().min(1).max(200), b64: z.string().max(23_000_000) }).parse(d))
   .handler(async ({ data }) => {
-    check(data.pw);
+    const { requireQuoteAccess } = await import("./quote-access.server");
+    const access = await requireQuoteAccess(data.pw, process.env["DASHBOARD_PASSWORD"], process.env["QUOTE_SESSION_SECRET"]);
     const { supabaseAdmin } = await import("@/lib/db.server");
     const bin = Uint8Array.from(atob(data.b64), (ch) => ch.charCodeAt(0));
     const path = `quotes/${crypto.randomUUID()}.pdf`;
@@ -371,11 +372,12 @@ export const replyTicket = createServerFn({ method: "POST" })
 export const listCatalog = createServerFn({ method: "POST" })
   .inputValidator((d) => z.object({ pw: z.string() }).parse(d))
   .handler(async ({ data }) => {
-    check(data.pw);
+    const { requireQuoteAccess } = await import("./quote-access.server");
+    const access = await requireQuoteAccess(data.pw, process.env["DASHBOARD_PASSWORD"], process.env["QUOTE_SESSION_SECRET"]);
     const { supabaseAdmin } = await import("@/lib/db.server");
     const { data: rows, error } = await supabaseAdmin.from("catalog_items").select("*").order("sort");
     if (error) throw new Error(error.message);
-    return rows;
+    return access.mode === "user" ? rows.filter((r) => r.active && r.kind === "item") : rows;
   });
 
 export const saveCatalogItem = createServerFn({ method: "POST" })
@@ -466,21 +468,29 @@ export const saveQuote = createServerFn({ method: "POST" })
     items: z.array(z.object({ key: z.string().max(100), name: z.string().max(500), unit: z.string().max(50).nullable(), price: z.number().nonnegative(), qty: z.number().positive().max(100000), specs: z.array(z.string().max(1000)).max(200) })).min(1).max(200),
   }).parse(d))
   .handler(async ({ data }) => {
-    check(data.pw);
+    const { requireQuoteAccess } = await import("./quote-access.server");
+    const access = await requireQuoteAccess(data.pw, process.env["DASHBOARD_PASSWORD"], process.env["QUOTE_SESSION_SECRET"]);
     const { supabaseAdmin } = await import("@/lib/db.server");
     const { pw: _pw, ...rest } = data;
+    if (access.mode === "user") rest.customer_id = null;
     const total = rest.items.reduce((s, i) => s + i.price * i.qty, 0);
     const { data: row, error } = await supabaseAdmin.from("quotes").insert({ ...rest, total }).select("id, quote_no").single();
     if (error) throw new Error(error.message);
+    if (access.session) await access.session.update({ quoteIds: [...(access.session.data.quoteIds ?? []), row.id].slice(-30) });
     return row;
   });
 
 export const listQuotes = createServerFn({ method: "POST" })
   .inputValidator((d) => z.object({ pw: z.string() }).parse(d))
   .handler(async ({ data }) => {
-    check(data.pw);
+    const { requireQuoteAccess } = await import("./quote-access.server");
+    const access = await requireQuoteAccess(data.pw, process.env["DASHBOARD_PASSWORD"], process.env["QUOTE_SESSION_SECRET"]);
     const { supabaseAdmin } = await import("@/lib/db.server");
-    const { data: rows, error } = await supabaseAdmin.from("quotes").select("*").order("created_at", { ascending: false }).limit(100);
+    const ids = access.session?.data.quoteIds ?? [];
+    if (access.mode === "user" && !ids.length) return [];
+    let query = supabaseAdmin.from("quotes").select("*").order("created_at", { ascending: false }).limit(100);
+    if (access.mode === "user") query = query.in("id", ids);
+    const { data: rows, error } = await query;
     if (error) throw new Error(error.message);
     return rows;
   });
@@ -668,7 +678,8 @@ export const deleteReportRequest = createServerFn({ method: "POST" })
 export const getKwhPrice = createServerFn({ method: "POST" })
   .inputValidator((d) => z.object({ pw: z.string() }).parse(d))
   .handler(async ({ data }) => {
-    check(data.pw);
+    const { requireQuoteAccess } = await import("./quote-access.server");
+    const access = await requireQuoteAccess(data.pw, process.env["DASHBOARD_PASSWORD"], process.env["QUOTE_SESSION_SECRET"]);
     const { supabaseAdmin } = await import("@/lib/db.server");
     const { data: r } = await supabaseAdmin.from("app_settings").select("value").eq("key", "kwh_price").maybeSingle();
     return { kwh_price: r ? Number(r.value) : 290 };
@@ -864,7 +875,8 @@ export const openCustomerChat = createServerFn({ method: "POST" })
 export const getFormulas = createServerFn({ method: "POST" })
   .inputValidator((d) => z.object({ pw: z.string() }).parse(d))
   .handler(async ({ data }) => {
-    check(data.pw);
+    const { requireQuoteAccess } = await import("./quote-access.server");
+    const access = await requireQuoteAccess(data.pw, process.env["DASHBOARD_PASSWORD"], process.env["QUOTE_SESSION_SECRET"]);
     const { mergeFormulas } = await import("@/lib/formulas");
     const { supabaseAdmin } = await import("@/lib/db.server");
     const { data: r } = await supabaseAdmin.from("app_settings").select("text_value").eq("key", "formulas").maybeSingle();
