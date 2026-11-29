@@ -1,5 +1,6 @@
 // Full equation sizing for 8–20 kW (Low Voltage) and 30/50/80/125 kW (High Voltage) systems.
 // Panels, inverter count and batteries come only from the equations + CRM catalog (no fixed presets).
+import { lvBatSizes } from "@/lib/lv-battery";
 import { F, electricalLayout, maxPerString, type Formulas, type EqItem } from "@/lib/formulas";
 
 export type InvSpec = { key: string; name: string; kw: number; hv: boolean; three: boolean; price: number };
@@ -100,16 +101,18 @@ export function batteriesFor(need: number, nightPct: number, hv: boolean, f: For
   const n = Math.max(1, Math.ceil(((need * nightPct) / 100) / (f.dod * f.batKwh) - 1e-9));
   return hv ? Math.max(f.hvMinBat, n) : n;
 }
-export const LV_BAT = "BAT_HITHIUM_16K_LV", HV_BAT = "BAT_HITHIUM_16K_HV", PANEL = "PV_SUNTECH_720";
+export const LV_BAT = "BAT_HITHIUM_16K_LV", LV_BAT_5 = "BAT_UF5000", HV_BAT = "BAT_HITHIUM_16K_HV", PANEL = "PV_SUNTECH_720";
 
 // Builds the system's item list: template accessories (stand, DC box, AC panel, cable, MC4 …) are kept and
 // later re-sized by applyEquations; inverter, panels and batteries come from the equations above.
 export function buildSystem(template: [string, number][], items: EqItem[], need: number, nightPct: number, inv: InvPick, f: Formulas = F): [string, number][] {
   const cat = (k: string) => items.find((i) => i.key === k)?.category;
   const { panels } = panelsFor(need, inv, f);
-  const bat = batteriesFor(need, nightPct, inv.hv, f);
   const rest = template.filter(([k]) => !["inverters", "panels", "batteries", "battery_controls"].includes(cat(k) ?? ""));
-  return [[PANEL, panels], [inv.key, inv.units], [inv.hv ? HV_BAT : LV_BAT, bat], ...rest];
+  if (inv.hv) return [[PANEL, panels], [inv.key, inv.units], [HV_BAT, batteriesFor(need, nightPct, true, f)], ...rest];
+  // LV: 5.12 or 16 kWh by the size rule in lv-battery.ts (QuoteBuilder then offers the other allowed size).
+  const lv = lvBatSizes((need * nightPct) / 100, f.dod);
+  return [[PANEL, panels], [inv.key, inv.units], [lv.def === 16 ? LV_BAT : LV_BAT_5, lv.count[lv.def]], ...rest];
 }
 // Groups options by size (kw + phase): one entry per size, with all its brands (cheapest first).
 export function groupBySize(opts: InvPick[]): { kw: number; three: boolean; hv: boolean; brands: InvPick[] }[] {

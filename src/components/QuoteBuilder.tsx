@@ -10,7 +10,7 @@ import { BOT_PRESETS } from "@/lib/bot-presets";
 import { F, applyFormulas, comKey } from "@/lib/formulas";
 import { EquationDetails } from "@/components/EquationDetails";
 import { inverterOptions, inverterOptionsForLoad, buildSystem, groupBySize, brandOf, BRAND_LABEL, type InvPick } from "@/lib/sizing";
-import { lvChoices, lvCatalogItem, lvBatOf, LV_BAT_LABELS, type LvBatOpt } from "@/lib/lv-battery";
+import { lvChoices, lvCatalogItem, lvBatOf, lvBatSizes, LV_BAT_LABELS, LV_SIZE_OF, type LvBatOpt } from "@/lib/lv-battery";
 import { applyStorage, hvCapacity, storageAvailable, STORAGE_LABELS, STORAGE_GROUPS, type StorageChoice, type StorageGroup } from "@/lib/storage";
 import logoClean from "@/assets/actes-logo-clean.png";
 
@@ -656,10 +656,15 @@ export function QuoteBuilder({ pw, initialCustomerId }: { pw: string; initialCus
     const next = applyStorage(hvBase, c, items as EqItem[], F, nightNeed ?? undefined);
     setStorage(c); setLines(Object.fromEntries(next.map((l) => [l.key, l]))); void generate(next);
   };
-  const lvBat = lvChoices(Object.values(lines), items);
+  // 8–20 kW Low Voltage: battery size options (5.12 / 16 kWh) follow the night need — rule in lv-battery.ts.
+  const lvSizing = nightNeed && Object.values(lines).some((l) => /^INV_[A-Z]+_(8|12|16|20)K_(1P|3P)$/.test(l.key)) ? lvBatSizes(nightNeed, F.dod) : null;
+  const lvBat = lvChoices(Object.values(lines), items, lvSizing?.sizes);
   const pickLvBat = (o: LvBatOpt) => {
     const r = lvCatalogItem(o, items); if (!r) return;
-    let next = Object.values(lines).map((l) => lvBatOf(l.key, l.name) ? { ...l, key: r.key, name: r.name, unit: r.unit ?? l.unit, price: Number(r.price ?? 0), specs: specsOf(r) } : l);
+    const size = LV_SIZE_OF[o];
+    let next = Object.values(lines).map((l) => { const c = lvBatOf(l.key, l.name); if (!c) return l;
+      const qty = lvSizing && LV_SIZE_OF[c] !== size ? lvSizing.count[size] : l.qty;
+      return { ...l, key: r.key, name: r.name, unit: r.unit ?? l.unit, price: Number(r.price ?? 0), specs: specsOf(r), qty }; });
     // Fidus Pro 5.12 kWh comes without the lithium stand: swap it for the single-phase AC protection panel (and back for UF5000).
     const swap = (isOld: (l: Line) => boolean, newKey: string) => {
       const ni = items.find((i) => i.key === newKey); if (!ni || !next.some(isOld)) return;
