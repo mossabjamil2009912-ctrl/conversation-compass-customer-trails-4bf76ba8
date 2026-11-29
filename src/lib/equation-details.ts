@@ -26,8 +26,10 @@ export function explainEquations(lines: DetailLine[], items: EqItem[], opts: { n
     const pp = panels || proposedPanels(need, hv, f), kwp = (pp * f.panelW) / 1000;
     const raw = rawPanels(need, f);
     rows.push({ title: "عدد الألواح", item: lines.find((_, i) => cat[i]?.category === "panels")?.name, steps: [
-      `الألواح = ⌈kWp × 1000 ÷ قدرة اللوح⌉`, `= ⌈${n(kwpNeed)} × 1000 ÷ ${f.panelW}⌉ = ${raw}`,
-      `عدد الألواح دون تقريب لمضاعف ثابت`,
+      `الاحتياج الدقيق = kWp × 1000 ÷ قدرة اللوح = ${n(kwpNeed * 1000 / f.panelW)} لوح`,
+      `التقريب لأقرب عدد صحيح مع تغطية لا تقل عن 90% = ${raw}`,
+      `يسمح بإنقاص لوح واحد فقط إذا قلّ عدد الاسترنقات وبقيت التغطية ≥ 90% ضمن الحدود الكهربائية`,
+      `العدد الفعلي المعتمد في العرض = ${pp}؛ الإنتاج التقديري = ${n(kwp * f.sun)} ك.و.س/يوم؛ التغطية = ${n(kwp / kwpNeed * 100)}%`,
     ], result: `${pp} لوح` });
     rows.push({ title: "القدرة المقترحة", steps: [`عدد الألواح الفعلي × قدرة اللوح`, `= ${pp} × ${f.panelW} ÷ 1000`, `(الإنفرترات تُحسب على هذه القدرة)`], result: `${n(kwp)} kWp` });
     if (invLines[0]) {

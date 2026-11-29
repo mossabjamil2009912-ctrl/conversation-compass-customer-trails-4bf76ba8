@@ -1,4 +1,5 @@
 # Roadmap
+- [ ] Apply nearest-panel rounding and one-panel string-boundary reduction only with at least 90% energy coverage; preserve model electrical limits, synchronize active bot, and verify quotes/tests.
 - [x] Apply pair-discount multiplier to installation accessories in CRM, four catalog rules and active bot; 74 tests passed, signed-in mobile/desktop quotes verified $200/$350/$550/$700/$900/$1050 for 1–6 inverters, backups refreshed. Publish app for installed copies; full WhatsApp conversation not exercised.
 - [x] Correct installation rules for 8/12 kW and scale fees by actual inverter quantity (1/1.5/2.25/3); active bot readback verified, 51 tests passed, signed-in mobile/desktop quote confirmed 4×8 kW = $300 without battery or $450 with 5.12 battery, backups refreshed. Publish app for installed copies; full WhatsApp conversation not exercised.
 - [x] Reconnect GitHub API after workspace move (Nov 28 16:28 UTC); fresh connection linked and project repository main branch access verified HTTP 200.

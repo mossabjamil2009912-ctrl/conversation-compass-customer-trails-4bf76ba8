@@ -31,13 +31,19 @@ export const pvUsable = (s: Pick<InvSpec, "key" | "kw">, f: Formulas = F) => {
 export const ratioOf = (s: Pick<InvSpec, "key" | "kw">, f: Formulas = F) => pvUsable(s, f) / s.kw;
 // Panel-side count: target pvSafety, but one fewer inverter is enough while panels stay within the real datasheet max (pvMax).
 export const pvUnits = (kwp: number, pvReal: number, safety: number) => { const n = Math.ceil(kwp / (pvReal * safety) - 1e-9); return n > 1 && kwp <= (n - 1) * pvReal + 1e-9 ? n - 1 : n; };
-// Count actual required panels BEFORE inverters, without fixed-string rounding.
-export const rawPanels = (need: number, f: Formulas = F) => Math.max(1, Math.ceil((kwpOf(need, f) * 1000) / f.panelW - 1e-9));
+// Keep the exact energy target for coverage checks, rather than comparing rounded counts.
+export const exactPanels = (need: number, f: Formulas = F) => kwpOf(need, f) * 1000 / f.panelW;
+export function roundedPanelCount(exact: number) {
+  const rounded = Math.max(1, Math.round(exact));
+  return rounded + 1e-9 >= exact * 0.9 ? rounded : Math.ceil(exact - 1e-9);
+}
+export const rawPanels = (need: number, f: Formulas = F) => roundedPanelCount(exactPanels(need, f));
 export const proposedPanels = (need: number, _hv: boolean, f: Formulas = F) => rawPanels(need, f);
 // "القدرة المقترحة": kWp of the actual panel count — inverters are sized on this, not on the raw need.
 export const proposedKwp = (need: number, hv: boolean, f: Formulas = F) => (proposedPanels(need, hv, f) * f.panelW) / 1000;
-// Round upward only, to the first electrically feasible count for this model and inverter count.
-export function feasiblePanels(panels: number, s: InvSpec, units: number, f: Formulas = F) {
+// One fewer panel is allowed only if it saves a string and covers >=90% of the exact target.
+// Otherwise preserve the first electrically feasible count, including upward adjustment.
+export function feasiblePanels(panels: number, s: InvSpec, units: number, f: Formulas = F, exact = panels) {
   const phase = s.hv ? "hv" : s.three;
   const limits = f.pvLimits[s.key];
   const slots = limits?.inputs.reduce((sum, n) => sum + n, 0) ?? Math.ceil(panels / maxPerString(phase, f));
@@ -45,7 +51,13 @@ export function feasiblePanels(panels: number, s: InvSpec, units: number, f: For
   const upper = Math.min(Math.floor(pvMax * 1000 / f.panelW + 1e-9) * units, maxPerString(phase, f) * slots * units);
   for (let count = panels; count <= upper; count++) {
     const layout = electricalLayout(count, phase, units, f, s.key);
-    if (layout.valid) return { panels: count, strings: layout.strings };
+    if (!layout.valid) continue;
+    const lowerCount = panels - 1;
+    if (lowerCount >= 1 && lowerCount + 1e-9 >= exact * 0.9) {
+      const lower = electricalLayout(lowerCount, phase, units, f, s.key);
+      if (lower.valid && lower.strings < layout.strings) return { panels: lowerCount, strings: lower.strings };
+    }
+    return { panels: count, strings: layout.strings };
   }
   return null;
 }
@@ -53,7 +65,7 @@ export const unitsFor = (s: InvSpec, need: number, loadKw = 0, f: Formulas = F) 
   const panels = rawPanels(need, f);
   const first = Math.max(1, Math.ceil(loadKw / s.kw - 1e-9), pvUnits(proposedKwp(need, s.hv, f), f.pvMax?.[s.key] || s.kw, f.pvSafety));
   for (let units = first; units <= f.maxInverters; units++) {
-    if (feasiblePanels(panels, s, units, f)) return units;
+    if (feasiblePanels(panels, s, units, f, exactPanels(need, f))) return units;
   }
   return f.maxInverters + 1; // no electrically feasible option; callers filter it out
 };
@@ -92,7 +104,7 @@ export function inverterOptionsForLoad(items: EqItem[], need: number, loadKw: nu
 // The same model-specific electrical layout used by accessories and reports.
 export function panelsFor(need: number, inv: InvPick, f: Formulas = F) {
   const panels = rawPanels(need, f);
-  const feasible = feasiblePanels(panels, inv, inv.units, f);
+  const feasible = feasiblePanels(panels, inv, inv.units, f, exactPanels(need, f));
   if (!feasible) throw new Error("لا يوجد توزيع ألواح صالح لهذا الإنفرتر ضمن حدود الدخل الكهربائي");
   return feasible;
 }

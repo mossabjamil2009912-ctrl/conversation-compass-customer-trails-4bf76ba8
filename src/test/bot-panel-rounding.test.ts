@@ -1,10 +1,10 @@
 import { describe, expect, it } from "vitest";
 import workflow from "../../n8n/actes-whatsapp-bot-v35--0XTNcO8mFT8cXsEB.json";
 import { DEFAULT_FORMULAS } from "@/lib/formulas";
-import { feasiblePanels, type InvSpec } from "@/lib/sizing";
+import { panelsFor, unitsFor, type InvPick } from "@/lib/sizing";
 
-describe("bot/app electrical rounding parity", () => {
-  it("both round the 250,000 bill to 10 panels and two strings on one 8 kW inverter", () => {
+describe("bot/app minimum-string panel rounding parity", () => {
+  it("both apply nearest rounding, exact 90% coverage and real electrical limits", () => {
     const node = workflow.nodes.find((n) => typeof n.parameters.jsCode === "string" && n.parameters.jsCode.includes("function ACTES_PANEL_FORMULAS"));
     const code = node?.parameters.jsCode;
     if (typeof code !== "string") throw new Error("Missing bot rounding port");
@@ -14,10 +14,23 @@ describe("bot/app electrical rounding parity", () => {
     const panelsEnd = code.indexOf("function szBatteries", panelsStart);
     if (end < start || panelsEnd < panelsStart) throw new Error("Missing sizing functions");
     const f = { ...DEFAULT_FORMULAS, sun: 5.5, coldFactor: 1, vmaxSingle: 425 };
-    const inv: InvSpec = { key: "INV_DEYE_8K_1P", kw: 8, price: 1080, name: "Deye 8", hv: false, three: false };
-    const run = new Function("ACTES_F", "szF", "inv", `${code.slice(start, end)}; ${code.slice(panelsStart, panelsEnd)}; return { units: szUnits(inv,250000/290/26,0), plan: szPanels(250000/290/26,Object.assign({},inv,{units:1})), limited: ACTES_FEASIBLEPANELS(9,inv,1,Object.assign(ACTES_PANEL_FORMULAS(),{pvMax:{INV_DEYE_8K_1P:6.48}})) };`);
-    const result = run(f, () => ({ ...f, maxInv: f.maxInverters }), inv);
-    expect(result).toEqual({ units: 1, plan: { panels: 10, strings: 2 }, limited: null });
-    expect(result.plan).toEqual(feasiblePanels(9, inv, 1, f));
+    const inv: InvPick = { key: "INV_DEYE_8K_1P", kw: 8, price: 1080, cost: 1080, units: 1, name: "Deye 8", hv: false, three: false };
+    const run = new Function("ACTES_F", "szF", "inv", "need", "load", `${code.slice(start, end)}; ${code.slice(panelsStart, panelsEnd)}; return { units: szUnits(inv,need,load), plan: szPanels(need,inv) };`);
+    for (const [settings, pick, exact, load, expectedPanels, expectedStrings] of [
+      [DEFAULT_FORMULAS, inv, 9.21, 0, 9, 1],
+      [DEFAULT_FORMULAS, inv, 10, 0, 9, 1],
+      [DEFAULT_FORMULAS, inv, 10.01, 0, 10, 2],
+      [DEFAULT_FORMULAS, inv, 10.5, 0, 11, 2],
+      [f, inv, 8.88, 0, 8, 1],
+      [f, inv, 8.9, 0, 10, 2],
+      [f, inv, 10, 0, 10, 2],
+      [DEFAULT_FORMULAS, { ...inv, key: "INV_DEYE_30K_3P_HV", kw: 30, hv: true, three: true }, 19, 0, 18, 1],
+      [DEFAULT_FORMULAS, { ...inv, key: "INV_DEYE_12K_1P", kw: 12, units: 2 }, 19, 24, 18, 2],
+    ] as const) {
+      const need = exact * settings.panelW / 1000 * settings.sun;
+      const result = run(settings, () => ({ ...settings, maxInv: settings.maxInverters }), pick, need, load);
+      expect(result).toEqual({ units: unitsFor(pick, need, load, settings), plan: { panels: expectedPanels, strings: expectedStrings } });
+      expect(result.plan).toEqual(panelsFor(need, pick, settings));
+    }
   });
 });
