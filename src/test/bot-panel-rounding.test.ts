@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import workflow from "../../n8n/actes-whatsapp-bot-v35--0XTNcO8mFT8cXsEB.json";
-import { DEFAULT_FORMULAS } from "@/lib/formulas";
+import { DEFAULT_FORMULAS, type Formulas } from "@/lib/formulas";
 import { panelsFor, unitsFor, type InvPick } from "@/lib/sizing";
 
 describe("bot/app minimum-string panel rounding parity", () => {
@@ -16,7 +16,7 @@ describe("bot/app minimum-string panel rounding parity", () => {
     const f = { ...DEFAULT_FORMULAS, sun: 5.5, coldFactor: 1, vmaxSingle: 425 };
     const inv: InvPick = { key: "INV_DEYE_8K_1P", kw: 8, price: 1080, cost: 1080, units: 1, name: "Deye 8", hv: false, three: false };
     const run = new Function("ACTES_F", "szF", "inv", "need", "load", `${code.slice(start, end)}; ${code.slice(panelsStart, panelsEnd)}; return { units: szUnits(inv,need,load), plan: szPanels(need,inv) };`);
-    for (const [settings, pick, exact, load, expectedPanels, expectedStrings] of [
+    const cases: [Formulas, InvPick, number, number, number, number][] = [
       [DEFAULT_FORMULAS, inv, 9.21, 0, 9, 1],
       [DEFAULT_FORMULAS, inv, 10, 0, 9, 1],
       [DEFAULT_FORMULAS, inv, 10.01, 0, 10, 2],
@@ -26,7 +26,8 @@ describe("bot/app minimum-string panel rounding parity", () => {
       [f, inv, 10, 0, 10, 2],
       [DEFAULT_FORMULAS, { ...inv, key: "INV_DEYE_30K_3P_HV", kw: 30, hv: true, three: true }, 19, 0, 18, 1],
       [DEFAULT_FORMULAS, { ...inv, key: "INV_DEYE_12K_1P", kw: 12, units: 2 }, 19, 24, 18, 2],
-    ] as const) {
+    ];
+    for (const [settings, pick, exact, load, expectedPanels, expectedStrings] of cases) {
       const need = exact * settings.panelW / 1000 * settings.sun;
       const result = run(settings, () => ({ ...settings, maxInv: settings.maxInverters }), pick, need, load);
       expect(result).toEqual({ units: unitsFor(pick, need, load, settings), plan: { panels: expectedPanels, strings: expectedStrings } });
