@@ -1733,54 +1733,6 @@
   "auto_rules": []
  },
  {
-  "key": "ITEM_MWDW1I86",
-  "kind": "item",
-  "category": "install_accessories",
-  "category_title": "إكسسوارات تركيب",
-  "name": "اكسسوارت تركيب 6 كيلو",
-  "unit": "حبة",
-  "price": 50,
-  "label": null,
-  "pdf_url": null,
-  "specs": [],
-  "active": true,
-  "sort": 964,
-  "updated_at": "2026-11-12T18:35:26.794+00:00",
-  "auto_rules": []
- },
- {
-  "key": "ITEM_MWJDPOS9",
-  "kind": "item",
-  "category": "install_accessories",
-  "category_title": "إكسسوارات تركيب",
-  "name": "اكسسوارت تركيب منظومة",
-  "unit": "حبة",
-  "price": 2000,
-  "label": null,
-  "pdf_url": null,
-  "specs": [],
-  "active": true,
-  "sort": 965,
-  "updated_at": "2026-11-16T14:48:55.859285+00:00",
-  "auto_rules": []
- },
- {
-  "key": "ITEM_MWJDQ4OY",
-  "kind": "item",
-  "category": "install_accessories",
-  "category_title": "إكسسوارات تركيب",
-  "name": "اجور تركيب منظومة",
-  "unit": "حبة",
-  "price": 1000,
-  "label": null,
-  "pdf_url": null,
-  "specs": [],
-  "active": true,
-  "sort": 966,
-  "updated_at": "2026-11-16T14:49:16.47772+00:00",
-  "auto_rules": []
- },
- {
   "key": "KIT_M5",
   "kind": "item",
   "category": "racks",
@@ -1797,44 +1749,6 @@
   "sort": 957,
   "updated_at": "2026-11-12T18:32:48.268748+00:00",
   "auto_rules": []
- },
- {
-  "key": "mc4_connector",
-  "kind": "item",
-  "category": "cables",
-  "category_title": "الكنشات والكابلات",
-  "name": "كنشات توصيل MC4",
-  "unit": "طقم",
-  "price": 2,
-  "label": null,
-  "pdf_url": null,
-  "specs": [
-   "طقم توصيل أصلي فور 10 ميل",
-   "طقم واحد لكل مجموعة ألواح"
-  ],
-  "active": true,
-  "sort": 1,
-  "updated_at": "2026-11-17T00:03:36.241+00:00",
-  "auto_rules": [
-   {
-    "per": 9,
-    "qty": 1,
-    "type": "all",
-    "match": "all",
-    "scope": "custom",
-    "inv_kw": [
-     8,
-     12,
-     16,
-     20
-    ],
-    "bat_kwh": [],
-    "qty_mode": "per_panels",
-    "panel_keys": [],
-    "panels_max": null,
-    "panels_min": null
-   }
-  ]
  },
  {
   "key": "pdf:bat_legend_112c",
@@ -2885,6 +2799,39 @@
   "auto_rules": []
  },
  {
+  "key": "ITEM_MX0QMIJG",
+  "kind": "item",
+  "category": "install_accessories",
+  "category_title": "إكسسوارات تركيب",
+  "name": "اكسسوارات تركيب",
+  "unit": "حبة",
+  "price": 300,
+  "label": null,
+  "pdf_url": null,
+  "specs": [],
+  "active": true,
+  "sort": 974,
+  "updated_at": "2026-11-28T18:22:37.724+00:00",
+  "auto_rules": [
+   {
+    "per": 10,
+    "qty": 1,
+    "type": "all",
+    "match": "all",
+    "scope": "custom",
+    "inv_kw": [
+     80,
+     125
+    ],
+    "bat_kwh": [],
+    "qty_mode": "fixed",
+    "panel_keys": [],
+    "panels_max": null,
+    "panels_min": null
+   }
+  ]
+ },
+ {
   "key": "BAT_HEROEE_4K",
   "kind": "item",
   "category": "batteries",
@@ -3085,6 +3032,39 @@
   "auto_rules": []
  },
  {
+  "key": "ITEM_MX0QT50C",
+  "kind": "item",
+  "category": "cat_mx0qt1rl",
+  "category_title": "اجور التركيب",
+  "name": "اجور التركيب والبرمجة والصيانة",
+  "unit": "حبة",
+  "price": 100,
+  "label": null,
+  "pdf_url": null,
+  "specs": [],
+  "active": true,
+  "sort": 975,
+  "updated_at": "2026-11-29T03:50:57.57218+00:00",
+  "auto_rules": [
+   {
+    "per": 10,
+    "qty": 1,
+    "type": "all",
+    "match": "all",
+    "scope": "custom",
+    "inv_kw": [
+     8
+    ],
+    "bat_kwh": [],
+    "qty_mode": "installation",
+    "panel_keys": [],
+    "panels_max": null,
+    "panels_min": null,
+    "battery_presence": "absent"
+   }
+  ]
+ },
+ {
   "key": "BAT_PYLON_REEFMAGIC_7_5K",
   "kind": "item",
   "category": "batteries",
@@ -3189,5 +3169,500 @@
   "sort": 11,
   "updated_at": "2026-11-12T18:36:09.415655+00:00",
   "auto_rules": []
+ },
+ {
+  "key": "ITEM_MX0PS4UW",
+  "kind": "item",
+  "category": "ac_cables",
+  "category_title": "كابلات AC",
+  "name": "كابل تيار متردد AC نحاس فلكس  4*2 مم",
+  "unit": "متر",
+  "price": 0,
+  "label": null,
+  "pdf_url": null,
+  "specs": [],
+  "active": true,
+  "sort": 968,
+  "updated_at": "2026-11-29T03:26:43.035+00:00",
+  "auto_rules": [
+   {
+    "per": 10,
+    "qty": 4,
+    "type": "all",
+    "match": "all",
+    "scope": "custom",
+    "inv_kw": [
+     6.2
+    ],
+    "bat_kwh": [],
+    "qty_mode": "fixed",
+    "panel_keys": [],
+    "panels_max": null,
+    "panels_min": null
+   }
+  ]
+ },
+ {
+  "key": "ITEM_MX0PSZGJ",
+  "kind": "item",
+  "category": "ac_cables",
+  "category_title": "كابلات AC",
+  "name": "كابل تيار متردد AC نحاس فلكس2*6 مم",
+  "unit": "حبة",
+  "price": 0,
+  "label": null,
+  "pdf_url": null,
+  "specs": [],
+  "active": true,
+  "sort": 969,
+  "updated_at": "2026-11-29T03:26:57.429+00:00",
+  "auto_rules": [
+   {
+    "per": 10,
+    "qty": 4,
+    "type": "all",
+    "match": "all",
+    "scope": "custom",
+    "inv_kw": [
+     8,
+     12
+    ],
+    "bat_kwh": [],
+    "qty_mode": "fixed",
+    "panel_keys": [],
+    "panels_max": null,
+    "panels_min": null
+   }
+  ]
+ },
+ {
+  "key": "ITEM_MX0PQC3N",
+  "kind": "item",
+  "category": "ac_cables",
+  "category_title": "كابلات AC",
+  "name": "كابل تيار متردد AC نحاس فلكس 2.5*2  مم",
+  "unit": "متر",
+  "price": 0,
+  "label": null,
+  "pdf_url": null,
+  "specs": [],
+  "active": true,
+  "sort": 967,
+  "updated_at": "2026-11-29T03:26:30.042+00:00",
+  "auto_rules": [
+   {
+    "per": 10,
+    "qty": 4,
+    "type": "all",
+    "match": "all",
+    "scope": "custom",
+    "inv_kw": [
+     1.6
+    ],
+    "bat_kwh": [],
+    "qty_mode": "fixed",
+    "panel_keys": [],
+    "panels_max": null,
+    "panels_min": null
+   }
+  ]
+ },
+ {
+  "key": "ITEM_MX0QIZVU",
+  "kind": "item",
+  "category": "install_accessories",
+  "category_title": "إكسسوارات تركيب",
+  "name": "اكسسوارات تركيب",
+  "unit": "حبة",
+  "price": 50,
+  "label": null,
+  "pdf_url": null,
+  "specs": [],
+  "active": true,
+  "sort": 971,
+  "updated_at": "2026-11-28T18:19:56.163+00:00",
+  "auto_rules": [
+   {
+    "per": 10,
+    "qty": 1,
+    "type": "all",
+    "match": "all",
+    "scope": "custom",
+    "inv_kw": [
+     8,
+     12,
+     16
+    ],
+    "bat_kwh": [],
+    "qty_mode": "fixed",
+    "panel_keys": [],
+    "panels_max": null,
+    "panels_min": null
+   }
+  ]
+ },
+ {
+  "key": "mc4_connector",
+  "kind": "item",
+  "category": "cables",
+  "category_title": "الكنشات والكابلات",
+  "name": "كنشات توصيل MC4",
+  "unit": "طقم",
+  "price": 2,
+  "label": null,
+  "pdf_url": null,
+  "specs": [
+   "طقم توصيل أصلي فور 10 ميل",
+   "طقم واحد لكل مجموعة ألواح"
+  ],
+  "active": true,
+  "sort": 1,
+  "updated_at": "2026-11-28T18:26:18.857+00:00",
+  "auto_rules": []
+ },
+ {
+  "key": "ITEM_MX0QLNRK",
+  "kind": "item",
+  "category": "install_accessories",
+  "category_title": "إكسسوارات تركيب",
+  "name": "اكسسوارات تركيب",
+  "unit": "حبة",
+  "price": 200,
+  "label": null,
+  "pdf_url": null,
+  "specs": [],
+  "active": true,
+  "sort": 973,
+  "updated_at": "2026-11-28T18:23:17.777+00:00",
+  "auto_rules": [
+   {
+    "per": 10,
+    "qty": 1,
+    "type": "all",
+    "match": "all",
+    "scope": "custom",
+    "inv_kw": [
+     50
+    ],
+    "bat_kwh": [],
+    "qty_mode": "fixed",
+    "panel_keys": [],
+    "panels_max": null,
+    "panels_min": null
+   }
+  ]
+ },
+ {
+  "key": "ITEM_MX0QJQCR",
+  "kind": "item",
+  "category": "install_accessories",
+  "category_title": "إكسسوارات تركيب",
+  "name": "اكسسوارات تركيب",
+  "unit": "حبة",
+  "price": 100,
+  "label": null,
+  "pdf_url": null,
+  "specs": [],
+  "active": true,
+  "sort": 972,
+  "updated_at": "2026-11-28T18:22:58.845+00:00",
+  "auto_rules": [
+   {
+    "per": 10,
+    "qty": 1,
+    "type": "all",
+    "match": "all",
+    "scope": "custom",
+    "inv_kw": [
+     20,
+     30
+    ],
+    "bat_kwh": [],
+    "qty_mode": "fixed",
+    "panel_keys": [],
+    "panels_max": null,
+    "panels_min": null
+   }
+  ]
+ },
+ {
+  "key": "ITEM_MX0QHW1U",
+  "kind": "item",
+  "category": "install_accessories",
+  "category_title": "إكسسوارات تركيب",
+  "name": "اكسسوارات تركيب",
+  "unit": "حبة",
+  "price": 30,
+  "label": null,
+  "pdf_url": null,
+  "specs": [],
+  "active": true,
+  "sort": 970,
+  "updated_at": "2026-11-28T19:18:37.387+00:00",
+  "auto_rules": []
+ },
+ {
+  "key": "ITEM_MX0QVPEE",
+  "kind": "item",
+  "category": "cat_mx0qt1rl",
+  "category_title": "اجور التركيب",
+  "name": "اجور التركيب والبرمجة والصيانة",
+  "unit": "حبة",
+  "price": 200,
+  "label": null,
+  "pdf_url": null,
+  "specs": [],
+  "active": true,
+  "sort": 977,
+  "updated_at": "2026-11-29T03:50:57.57218+00:00",
+  "auto_rules": [
+   {
+    "per": 10,
+    "qty": 1,
+    "type": "all",
+    "match": "all",
+    "scope": "custom",
+    "inv_kw": [
+     12
+    ],
+    "bat_kwh": [],
+    "qty_mode": "installation",
+    "panel_keys": [],
+    "panels_max": null,
+    "panels_min": null,
+    "battery_presence": "any"
+   }
+  ]
+ },
+ {
+  "key": "ITEM_MX0QXA53",
+  "kind": "item",
+  "category": "cat_mx0qt1rl",
+  "category_title": "اجور التركيب",
+  "name": "اجور التركيب والبرمجة والصيانة",
+  "unit": "حبة",
+  "price": 250,
+  "label": null,
+  "pdf_url": null,
+  "specs": [],
+  "active": true,
+  "sort": 978,
+  "updated_at": "2026-11-29T03:50:57.57218+00:00",
+  "auto_rules": [
+   {
+    "per": 10,
+    "qty": 1,
+    "type": "all",
+    "match": "all",
+    "scope": "custom",
+    "inv_kw": [
+     16
+    ],
+    "bat_kwh": [],
+    "qty_mode": "installation",
+    "panel_keys": [],
+    "panels_max": null,
+    "panels_min": null,
+    "battery_presence": "any"
+   }
+  ]
+ },
+ {
+  "key": "ITEM_MX0QXSZQ",
+  "kind": "item",
+  "category": "cat_mx0qt1rl",
+  "category_title": "اجور التركيب",
+  "name": "اجور التركيب والبرمجة والصيانة",
+  "unit": "حبة",
+  "price": 300,
+  "label": null,
+  "pdf_url": null,
+  "specs": [],
+  "active": true,
+  "sort": 979,
+  "updated_at": "2026-11-29T03:50:57.57218+00:00",
+  "auto_rules": [
+   {
+    "per": 10,
+    "qty": 1,
+    "type": "all",
+    "match": "all",
+    "scope": "custom",
+    "inv_kw": [
+     20
+    ],
+    "bat_kwh": [],
+    "qty_mode": "installation",
+    "panel_keys": [],
+    "panels_max": null,
+    "panels_min": null,
+    "battery_presence": "any"
+   }
+  ]
+ },
+ {
+  "key": "ITEM_MX0QYEK6",
+  "kind": "item",
+  "category": "cat_mx0qt1rl",
+  "category_title": "اجور التركيب",
+  "name": "اجور التركيب والبرمجة والصيانة",
+  "unit": "حبة",
+  "price": 400,
+  "label": null,
+  "pdf_url": null,
+  "specs": [],
+  "active": true,
+  "sort": 980,
+  "updated_at": "2026-11-29T03:50:57.57218+00:00",
+  "auto_rules": [
+   {
+    "per": 10,
+    "qty": 1,
+    "type": "all",
+    "match": "all",
+    "scope": "custom",
+    "inv_kw": [
+     30
+    ],
+    "bat_kwh": [],
+    "qty_mode": "installation",
+    "panel_keys": [],
+    "panels_max": null,
+    "panels_min": null,
+    "battery_presence": "any"
+   }
+  ]
+ },
+ {
+  "key": "ITEM_MX0QUSEV",
+  "kind": "item",
+  "category": "cat_mx0qt1rl",
+  "category_title": "اجور التركيب",
+  "name": "اجور التركيب والبرمجة والصيانة",
+  "unit": "حبة",
+  "price": 150,
+  "label": null,
+  "pdf_url": null,
+  "specs": [],
+  "active": true,
+  "sort": 976,
+  "updated_at": "2026-11-29T03:50:57.57218+00:00",
+  "auto_rules": [
+   {
+    "per": 10,
+    "qty": 1,
+    "type": "all",
+    "match": "all",
+    "scope": "custom",
+    "inv_kw": [
+     8
+    ],
+    "bat_kwh": [],
+    "qty_mode": "installation",
+    "panel_keys": [],
+    "panels_max": null,
+    "panels_min": null,
+    "battery_presence": "present"
+   }
+  ]
+ },
+ {
+  "key": "ITEM_MX0QYUNA",
+  "kind": "item",
+  "category": "cat_mx0qt1rl",
+  "category_title": "اجور التركيب",
+  "name": "اجور التركيب والبرمجة والصيانة",
+  "unit": "حبة",
+  "price": 500,
+  "label": null,
+  "pdf_url": null,
+  "specs": [],
+  "active": true,
+  "sort": 981,
+  "updated_at": "2026-11-29T03:50:57.57218+00:00",
+  "auto_rules": [
+   {
+    "per": 10,
+    "qty": 1,
+    "type": "all",
+    "match": "all",
+    "scope": "custom",
+    "inv_kw": [
+     50
+    ],
+    "bat_kwh": [],
+    "qty_mode": "installation",
+    "panel_keys": [],
+    "panels_max": null,
+    "panels_min": null,
+    "battery_presence": "any"
+   }
+  ]
+ },
+ {
+  "key": "ITEM_MX0QZAR9",
+  "kind": "item",
+  "category": "cat_mx0qt1rl",
+  "category_title": "اجور التركيب",
+  "name": "اجور التركيب والبرمجة والصيانة",
+  "unit": "حبة",
+  "price": 800,
+  "label": null,
+  "pdf_url": null,
+  "specs": [],
+  "active": true,
+  "sort": 982,
+  "updated_at": "2026-11-29T03:50:57.57218+00:00",
+  "auto_rules": [
+   {
+    "per": 10,
+    "qty": 1,
+    "type": "all",
+    "match": "all",
+    "scope": "custom",
+    "inv_kw": [
+     80
+    ],
+    "bat_kwh": [],
+    "qty_mode": "installation",
+    "panel_keys": [],
+    "panels_max": null,
+    "panels_min": null,
+    "battery_presence": "any"
+   }
+  ]
+ },
+ {
+  "key": "ITEM_MX0QZNTX",
+  "kind": "item",
+  "category": "cat_mx0qt1rl",
+  "category_title": "اجور التركيب",
+  "name": "اجور التركيب والبرمجة والصيانة",
+  "unit": "حبة",
+  "price": 1200,
+  "label": null,
+  "pdf_url": null,
+  "specs": [],
+  "active": true,
+  "sort": 983,
+  "updated_at": "2026-11-29T03:50:57.57218+00:00",
+  "auto_rules": [
+   {
+    "per": 10,
+    "qty": 1,
+    "type": "all",
+    "match": "all",
+    "scope": "custom",
+    "inv_kw": [
+     125
+    ],
+    "bat_kwh": [],
+    "qty_mode": "installation",
+    "panel_keys": [],
+    "panels_max": null,
+    "panels_min": null,
+    "battery_presence": "any"
+   }
+  ]
  }
 ]

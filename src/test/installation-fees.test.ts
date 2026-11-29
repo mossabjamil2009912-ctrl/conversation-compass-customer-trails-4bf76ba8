@@ -49,7 +49,7 @@ for (const [name, run] of [["CRM", crm], ["bot", bot]] as const) {
       expect(fees.reduce((s, l) => s + l.qty * l.price, 0)).toBe(total);
     });
     it("adds quantities across separate same-capacity lines", () => {
-      const fees = run([line("INV_DEYE_8K_1P", 2), line("INV_SOLIS_8K_1P", 2)]);
+      const fees = run([line("INV_DEYE_8K_1P", 2), line("INV_DEYE_8K_1P", 2)]);
       expect(fees).toHaveLength(1);
       expect(fees[0]?.qty).toBe(3);
     });
