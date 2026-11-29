@@ -12,7 +12,7 @@ export type AutoRule = {
   panel_keys: string[];
   panels_min: number | null;
   panels_max: number | null;
-  qty_mode: "fixed" | "per_panels" | "installation";
+  qty_mode: "fixed" | "per_panels" | "installation" | "accessories";
   qty: number;
   per: number; // one unit per N panels when qty_mode = per_panels
 };
@@ -73,12 +73,13 @@ export function ruleMatches(r: AutoRule, c: QuoteCtx): boolean {
 }
 
 export const installationMultiplier = (units: number): number => units <= 0 ? 0 : units === 1 ? 1 : units * 0.75;
+export const accessoriesMultiplier = (units: number): number => units <= 0 ? 0 : Math.floor(units / 2) * 1.75 + units % 2;
 
 export function ruleQty(r: AutoRule, c: QuoteCtx): number {
-  if (r.qty_mode === "installation") {
+  if (r.qty_mode === "installation" || r.qty_mode === "accessories") {
     const units = (c.inverters ?? c.inv.map((kw) => ({ kw, qty: 1 })))
       .filter((i) => !r.inv_kw.length || r.inv_kw.includes(i.kw)).reduce((sum, i) => sum + i.qty, 0);
-    return installationMultiplier(units);
+    return r.qty_mode === "accessories" ? accessoriesMultiplier(units) : installationMultiplier(units);
   }
   if (r.qty_mode === "per_panels") return Math.max(1, Math.ceil(panelCount(r, c) / Math.max(1, r.per)));
   return Math.max(1, r.qty);

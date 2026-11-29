@@ -73,7 +73,7 @@ export function AutoRulesDialog({ item, items, pw, onClose, onSaved }: { item: C
                 </div>
               )}
               <div className="flex flex-wrap items-center gap-2 text-xs"><span className="text-muted-foreground">الكمية</span>
-                <Sel value={r.qty_mode} onChange={(v) => set(i, { qty_mode: v as AutoRule["qty_mode"] })}><option value="fixed">عدد ثابت</option><option value="per_panels">حبة لكل عدد ألواح</option><option value="installation">معامل أجور الإنفرترات</option></Sel>
+                <Sel value={r.qty_mode} onChange={(v) => set(i, { qty_mode: v as AutoRule["qty_mode"] })}><option value="fixed">عدد ثابت</option><option value="per_panels">حبة لكل عدد ألواح</option><option value="installation">معامل أجور الإنفرترات</option><option value="accessories">معامل إكسسوارات الإنفرترات</option></Sel>
                 {r.qty_mode === "fixed"
                   ? <Sel value={String(r.qty)} onChange={(v) => set(i, { qty: Number(v) })}>{QTYS.map((n) => <option key={n} value={n}>{n}</option>)}</Sel>
                   : r.qty_mode === "per_panels" ? <><span>كل</span><Sel value={String(r.per)} onChange={(v) => set(i, { per: Number(v) })}>{COUNTS.map((n) => <option key={n} value={n}>{n}</option>)}</Sel><span>لوح</span></> : null}

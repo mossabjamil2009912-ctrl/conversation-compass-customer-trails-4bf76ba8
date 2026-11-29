@@ -440,7 +440,7 @@ const ruleSchema = z.object({
   panel_keys: z.array(z.string().max(100)).max(20),
   panels_min: z.number().int().nonnegative().nullable(),
   panels_max: z.number().int().nonnegative().nullable(),
-  qty_mode: z.enum(["fixed", "per_panels", "installation"]),
+  qty_mode: z.enum(["fixed", "per_panels", "installation", "accessories"]),
   qty: z.number().int().min(1).max(10000),
   per: z.number().int().min(1).max(10000),
 });

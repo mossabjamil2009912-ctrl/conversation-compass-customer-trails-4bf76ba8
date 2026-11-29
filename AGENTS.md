@@ -66,3 +66,4 @@ use the editor.
 - Replace catalog PDFs through password-checked `replaceCatalogDocument`, with versioned storage paths and rebuilt chunks/profiles; device PDF caches compare object paths so updates replace stale offline copies.
 - Include catalog_chunks in source backups/imports after catalogs, excluding generated fts, so restored PDF search retains the current document text.
 - Datasheet refreshes synchronize catalog specs, saved formulas and app/bot defaults; use usable PV Input, not PV Access, to avoid oversizing.
+- Keep accessory scaling in auto-rules and its bot port for parity.

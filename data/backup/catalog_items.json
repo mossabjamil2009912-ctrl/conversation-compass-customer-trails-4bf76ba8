@@ -2811,7 +2811,7 @@
   "specs": [],
   "active": true,
   "sort": 974,
-  "updated_at": "2026-11-28T18:22:37.724+00:00",
+  "updated_at": "2026-11-29T03:59:31.078496+00:00",
   "auto_rules": [
    {
     "per": 10,
@@ -2824,7 +2824,7 @@
      125
     ],
     "bat_kwh": [],
-    "qty_mode": "fixed",
+    "qty_mode": "accessories",
     "panel_keys": [],
     "panels_max": null,
     "panels_min": null
@@ -3236,6 +3236,40 @@
   ]
  },
  {
+  "key": "ITEM_MX0QIZVU",
+  "kind": "item",
+  "category": "install_accessories",
+  "category_title": "إكسسوارات تركيب",
+  "name": "اكسسوارات تركيب",
+  "unit": "حبة",
+  "price": 50,
+  "label": null,
+  "pdf_url": null,
+  "specs": [],
+  "active": true,
+  "sort": 971,
+  "updated_at": "2026-11-29T03:59:31.078496+00:00",
+  "auto_rules": [
+   {
+    "per": 10,
+    "qty": 1,
+    "type": "all",
+    "match": "all",
+    "scope": "custom",
+    "inv_kw": [
+     8,
+     12,
+     16
+    ],
+    "bat_kwh": [],
+    "qty_mode": "accessories",
+    "panel_keys": [],
+    "panels_max": null,
+    "panels_min": null
+   }
+  ]
+ },
+ {
   "key": "ITEM_MX0PQC3N",
   "kind": "item",
   "category": "ac_cables",
@@ -3268,40 +3302,6 @@
   ]
  },
  {
-  "key": "ITEM_MX0QIZVU",
-  "kind": "item",
-  "category": "install_accessories",
-  "category_title": "إكسسوارات تركيب",
-  "name": "اكسسوارات تركيب",
-  "unit": "حبة",
-  "price": 50,
-  "label": null,
-  "pdf_url": null,
-  "specs": [],
-  "active": true,
-  "sort": 971,
-  "updated_at": "2026-11-28T18:19:56.163+00:00",
-  "auto_rules": [
-   {
-    "per": 10,
-    "qty": 1,
-    "type": "all",
-    "match": "all",
-    "scope": "custom",
-    "inv_kw": [
-     8,
-     12,
-     16
-    ],
-    "bat_kwh": [],
-    "qty_mode": "fixed",
-    "panel_keys": [],
-    "panels_max": null,
-    "panels_min": null
-   }
-  ]
- },
- {
   "key": "mc4_connector",
   "kind": "item",
   "category": "cables",
@@ -3319,71 +3319,6 @@
   "sort": 1,
   "updated_at": "2026-11-28T18:26:18.857+00:00",
   "auto_rules": []
- },
- {
-  "key": "ITEM_MX0QLNRK",
-  "kind": "item",
-  "category": "install_accessories",
-  "category_title": "إكسسوارات تركيب",
-  "name": "اكسسوارات تركيب",
-  "unit": "حبة",
-  "price": 200,
-  "label": null,
-  "pdf_url": null,
-  "specs": [],
-  "active": true,
-  "sort": 973,
-  "updated_at": "2026-11-28T18:23:17.777+00:00",
-  "auto_rules": [
-   {
-    "per": 10,
-    "qty": 1,
-    "type": "all",
-    "match": "all",
-    "scope": "custom",
-    "inv_kw": [
-     50
-    ],
-    "bat_kwh": [],
-    "qty_mode": "fixed",
-    "panel_keys": [],
-    "panels_max": null,
-    "panels_min": null
-   }
-  ]
- },
- {
-  "key": "ITEM_MX0QJQCR",
-  "kind": "item",
-  "category": "install_accessories",
-  "category_title": "إكسسوارات تركيب",
-  "name": "اكسسوارات تركيب",
-  "unit": "حبة",
-  "price": 100,
-  "label": null,
-  "pdf_url": null,
-  "specs": [],
-  "active": true,
-  "sort": 972,
-  "updated_at": "2026-11-28T18:22:58.845+00:00",
-  "auto_rules": [
-   {
-    "per": 10,
-    "qty": 1,
-    "type": "all",
-    "match": "all",
-    "scope": "custom",
-    "inv_kw": [
-     20,
-     30
-    ],
-    "bat_kwh": [],
-    "qty_mode": "fixed",
-    "panel_keys": [],
-    "panels_max": null,
-    "panels_min": null
-   }
-  ]
  },
  {
   "key": "ITEM_MX0QHW1U",
@@ -3662,6 +3597,71 @@
     "panels_max": null,
     "panels_min": null,
     "battery_presence": "any"
+   }
+  ]
+ },
+ {
+  "key": "ITEM_MX0QJQCR",
+  "kind": "item",
+  "category": "install_accessories",
+  "category_title": "إكسسوارات تركيب",
+  "name": "اكسسوارات تركيب",
+  "unit": "حبة",
+  "price": 100,
+  "label": null,
+  "pdf_url": null,
+  "specs": [],
+  "active": true,
+  "sort": 972,
+  "updated_at": "2026-11-29T03:59:31.078496+00:00",
+  "auto_rules": [
+   {
+    "per": 10,
+    "qty": 1,
+    "type": "all",
+    "match": "all",
+    "scope": "custom",
+    "inv_kw": [
+     20,
+     30
+    ],
+    "bat_kwh": [],
+    "qty_mode": "accessories",
+    "panel_keys": [],
+    "panels_max": null,
+    "panels_min": null
+   }
+  ]
+ },
+ {
+  "key": "ITEM_MX0QLNRK",
+  "kind": "item",
+  "category": "install_accessories",
+  "category_title": "إكسسوارات تركيب",
+  "name": "اكسسوارات تركيب",
+  "unit": "حبة",
+  "price": 200,
+  "label": null,
+  "pdf_url": null,
+  "specs": [],
+  "active": true,
+  "sort": 973,
+  "updated_at": "2026-11-29T03:59:31.078496+00:00",
+  "auto_rules": [
+   {
+    "per": 10,
+    "qty": 1,
+    "type": "all",
+    "match": "all",
+    "scope": "custom",
+    "inv_kw": [
+     50
+    ],
+    "bat_kwh": [],
+    "qty_mode": "accessories",
+    "panel_keys": [],
+    "panels_max": null,
+    "panels_min": null
    }
   ]
  }
