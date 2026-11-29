@@ -1,4 +1,5 @@
 - M1D storage uses its own `RACK_M1D_*` + `KIT_M1D` items (M5 rack sizes) in `storage.ts` ↔ bot `ACTES_STORAGE_*` — change together.
+- Installation rules use `qty_mode: installation`, matching-capacity inverter quantities and exclusive `battery_presence` gates; synchronize the editor and bot port to prevent duplicate fees.
 - LV battery brand choice: `lv-battery.ts` ↔ bot `ACTES_LVBAT` (16 kWh, sized systems) and `ACTES_RESBAT` (5.12 kWh, ready-made home systems) — change together.
 - LV battery size (5.12 vs 16 kWh) for 8–20 kW: `lvBatSizes` in `lv-battery.ts` (used by `buildSystem` + QuoteBuilder `lvSizing`) ↔ bot `ACTES_LVSIZES`/`lvSizing` — user rule, change together.
 - Catalog platform (`/catalogs`): `catalog_*` tables + private `catalogs` bucket via `catalogs.functions.ts`; assistant (`catalog-assistant.server.ts`) reads all `catalog_profiles` + page search — uploads must build a profile.

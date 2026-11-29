@@ -62,6 +62,7 @@ export function AutoRulesDialog({ item, items, pw, onClose, onSaved }: { item: C
                     <div className="flex flex-wrap gap-1.5">{inv.map((k) => <Chip key={k} on={r.inv_kw.includes(k)} onClick={() => set(i, { inv_kw: toggleIn(r.inv_kw, k) })}>{k}</Chip>)}</div></div>
                   <div><p className="mb-1 text-xs text-muted-foreground">مع بطاريات بقدرة (كيلو)</p>
                     <div className="flex flex-wrap gap-1.5">{bat.map((k) => <Chip key={k} on={r.bat_kwh.includes(k)} onClick={() => set(i, { bat_kwh: toggleIn(r.bat_kwh, k) })}>{k}</Chip>)}</div></div>
+                  <div className="flex items-center gap-2 text-xs"><span>وجود البطارية</span><Sel value={r.battery_presence ?? "any"} onChange={(v) => set(i, { battery_presence: v as NonNullable<AutoRule["battery_presence"]> })}><option value="any">غير مشروط</option><option value="present">مع أي بطارية</option><option value="absent">بدون بطارية</option></Sel></div>
                   <div><p className="mb-1 text-xs text-muted-foreground">نوع اللوح</p>
                     <div className="flex flex-wrap gap-1.5">{panels.map((p) => <Chip key={p.key} on={r.panel_keys.includes(p.key)} onClick={() => set(i, { panel_keys: toggleIn(r.panel_keys, p.key) })}>{p.name.match(/(\d{3})\s*وات/)?.[1] ?? p.name} وات</Chip>)}</div></div>
                   <div className="flex flex-wrap items-center gap-2 text-xs"><span className="text-muted-foreground">عدد الألواح</span>
@@ -72,10 +73,10 @@ export function AutoRulesDialog({ item, items, pw, onClose, onSaved }: { item: C
                 </div>
               )}
               <div className="flex flex-wrap items-center gap-2 text-xs"><span className="text-muted-foreground">الكمية</span>
-                <Sel value={r.qty_mode} onChange={(v) => set(i, { qty_mode: v as AutoRule["qty_mode"] })}><option value="fixed">عدد ثابت</option><option value="per_panels">حبة لكل عدد ألواح</option></Sel>
+                <Sel value={r.qty_mode} onChange={(v) => set(i, { qty_mode: v as AutoRule["qty_mode"] })}><option value="fixed">عدد ثابت</option><option value="per_panels">حبة لكل عدد ألواح</option><option value="installation">معامل أجور الإنفرترات</option></Sel>
                 {r.qty_mode === "fixed"
                   ? <Sel value={String(r.qty)} onChange={(v) => set(i, { qty: Number(v) })}>{QTYS.map((n) => <option key={n} value={n}>{n}</option>)}</Sel>
-                  : <><span>كل</span><Sel value={String(r.per)} onChange={(v) => set(i, { per: Number(v) })}>{COUNTS.map((n) => <option key={n} value={n}>{n}</option>)}</Sel><span>لوح</span></>}
+                  : r.qty_mode === "per_panels" ? <><span>كل</span><Sel value={String(r.per)} onChange={(v) => set(i, { per: Number(v) })}>{COUNTS.map((n) => <option key={n} value={n}>{n}</option>)}</Sel><span>لوح</span></> : null}
               </div>
             </div>
           ))}

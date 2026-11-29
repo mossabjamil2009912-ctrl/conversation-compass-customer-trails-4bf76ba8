@@ -1,4 +1,5 @@
 # Roadmap
+- [ ] Correct installation rules for 8/12 kW and scale fees by actual inverter quantity (1/1.5/2.25/3); synchronize active bot and verify.
 - [x] Reconnect GitHub API after workspace move (Nov 28 16:28 UTC); fresh connection linked and project repository main branch access verified HTTP 200.
 - [x] Reconnect n8n after workspace move (Nov 28 16:28 UTC); fresh connection linked and active ACTES WhatsApp Bot v35 access verified HTTP 200.
 - [x] Round equation-sized panels upward to the nearest model-compatible count; 250,000 bill selects one 8 kW with 10 panels, app quote and active bot readback verified. Publish the app to update installed copies; WhatsApp conversation not exercised.
